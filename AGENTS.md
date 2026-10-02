@@ -77,8 +77,19 @@
 **硬约束：禁止手写或以脚本合成 `.msh.blob`。必须经 Model Editor 的 FBX 导入产出。**
 
 > ⚠️ **注意：TF2 官方并不存在 Blender 导出插件。** 不要去寻找或依赖它。
-> 官方路径是 **FBX → Model Editor**（安装目录下 `ModelEditor.bat`，`SAVE` 时勾选 `MESH`）。官方主力建模工具是 **Modo**。
-> Blender 用户走的是社区路线：Merk 的 **TF1 时代**插件（**不兼容 Blender ≥ 2.80**）导出后，再用 TPF1→TPF2 Konverter / Batch TPF1→TPF2 mdl convertor / TpF2 Model Convertor 转换。
+>
+> **两条路径不要混淆——本项目只走 A：**
+>
+> | 路径 | 做法 | Blender 版本要求 |
+> | --- | --- | --- |
+> | **A（本项目采用）** | Blender **自带功能**导出 **FBX** → 游戏自带 Model Editor 导入，由它生成 `.msh` + `.msh.blob` | ✅ **任意版本**（FBX 导出是 Blender 内置功能） |
+> | B（旧方案，本项目不用） | Merk 的插件**直接**导出 TF2 的 `.msh` / `.mdl` | ❌ 仅 TF1 时代 Blender（**不兼容 ≥ 2.80**） |
+>
+> 🔴 **"新版 Blender 不行"是误读**：那条限制只属于**路径 B 的第三方插件**。
+> 本项目走 A，建模师正常导出 FBX 即可，**不需要任何插件**，也不受 Blender 版本限制。
+> 路径 B 只是历史背景；只有转换 TF1 旧资源时才涉及 TPF1→TPF2 Konverter 等工具。
+>
+> 官方主力建模工具是 **Modo**。Model Editor 对各家 FBX 导出器的兼容性有差异，**导入出问题时先调导出选项，不要改模型**。
 > 参考：[External Tools](https://wiki.transportfever2.com/doku.php?id=modding:externaltools) · [Model Editor](https://wiki.transportfever2.com/doku.php?id=modding:modeleditor)
 
 代理可以生成/校验 `.mdl`、`.mtl`、`.lua`（以及读写 `.msh` 索引文件做检查），但**不得**产出 `.msh.blob`。
@@ -296,7 +307,7 @@ source/blender/dkz4.blend ──FBX──▶ Model Editor ──▶ res/models/m
 | ❌ 不要 | ✅ 而应 |
 | --- | --- |
 | 用 Lua 在运行时改写 `carrier` | 用双登记，出 16 份 `.mdl` |
-| 手写 / 脚本合成 `.msh.blob` | 用 Model Editor 的 FBX 导入产出（Blender 需经社区转换器两步走） |
+| 手写 / 脚本合成 `.msh.blob` | 让建模师从 Blender **导出 FBX**，再用 Model Editor 导入生成 |
 | 去找"官方 TF2 Blender 导出插件" | 该插件**不存在**；用 FBX → Model Editor |
 | 手改 `res/models/model/**/*.mdl` | 改 `data/dkz4.yaml` 后重新生成 |
 | 给某个变体复制一份网格文件 | **16 份定义共用 2 个网格**，用 `/` 前缀引用 |
