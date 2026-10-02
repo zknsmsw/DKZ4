@@ -1,4 +1,9 @@
-# ---- Blender 备份文件 ----
+# ---- Blender ----
+# 🔴 .blend 源文件【不进 git】：
+#   体积大（数百 MB）、二进制无法合并、建模师会反复保存。
+#   由建模师通过网盘交付，见 MODEL.md §16.5。
+#   若将来确需纳入版本管理，先上 Git LFS 再移除下面这行（AGENTS.md §9.4）。
+*.blend
 *.blend1
 *.blend2
 *.blend@

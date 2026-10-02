@@ -134,8 +134,8 @@ DKZ4/                                   # 仓库根（Git 管理）
 │   ├── gen_mu.py                        # → 10 份 res/config/multiple_unit/**.lua
 │   ├── build.py                         # 组装 mod 包 + 校验
 │   └── validate.py                      # 静态校验（见 §6）
-├── source/                              # 建模源文件与贴图源文件
-│   └── blender/dkz4.blend
+├── source/                              # 建模源文件（🔴 .blend 不入库，见 §9.3）
+│   └── blender/dkz4.blend               # 从网盘取回后本地保留，由建模师交付
 ├── reference/                           # 原版参考文件摘录（只读，不入包）
 │   ├── vanilla_rail_vehicle.mdl
 │   ├── vanilla_tram_vehicle.mdl
@@ -321,12 +321,17 @@ source/blender/dkz4.blend ──FBX──▶ Model Editor ──▶ res/models/m
 | ✅ 提交 | ❌ 不提交 |
 | --- | --- |
 | `docs/`、`data/`、`tools/`、`reference/` | `build/`、`dist/`（`.gitignore` 已挡） |
-| `source/` 建模源文件（`.blend`）与贴图源文件 | Blender 备份（`*.blend1/2`） |
-| `mod/**` 全部内容，**包括 `.msh` / `.msh.blob` / `.dds`** | 游戏运行日志（`stdout.txt` / `crash_dump/`） |
-| `workshop_fileid.txt`（**丢了就无法更新工坊条目**） | 临时测试文件 |
+| `mod/**` 全部内容，**包括 `.msh` / `.msh.blob` / `.dds`** | 🔴 **`.blend` 源文件**（见下） |
+| 建模师交付的 `.fbx` / `.dds`（从网盘取回后入库） | Blender 备份（`*.blend1/2`）、自动保存 |
+| `workshop_fileid.txt`（**丢了就无法更新工坊条目**） | 游戏运行日志（`stdout.txt` / `crash_dump/`） |
 
 > 🔴 **`.msh.blob` 与 `.dds` 是二进制但必须入库**——它们是模组的实际内容，不是构建中间物。
 > 已在 `.gitattributes` 中标记为 `binary`，避免 diff / merge 损坏。
+
+> 🔴 **`.blend` 源文件不进 git**（`.gitignore` 已挡）：
+> 体积达数百 MB、二进制无法合并、建模师会反复保存。
+> 建模师通过**网盘**交付，约定见 [MODEL.md §16](MODEL.md)；本地可放在 `source/` 下，但**不入库**。
+> 若将来确需版本管理，**先上 Git LFS 再放开**（§9.4），否则历史会永久膨胀。
 
 ### 9.4 二进制资产与 Git LFS
 
