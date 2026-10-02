@@ -1,0 +1,23 @@
+# 默认：文本文件统一用 LF（跨平台协作，且 TF2 的 Lua 脚本用 LF 更安全）
+* text=auto eol=lf
+
+# ---- 明确声明为二进制：避免 diff / merge 损坏内容 ----
+*.msh.blob   binary
+*.dds        binary
+*.tga        binary
+*.png        binary
+*.jpg        binary
+*.jpeg       binary
+*.wav        binary
+*.ogg        binary
+*.mp3        binary
+*.blend      binary
+*.fbx        binary
+*.psd        binary
+*.kra        binary
+*.xcf        binary
+*.dmp        binary
+*.zip        binary
+
+# ---- 注意：*.msh 是文本 Lua 索引文件，故意不标为二进制，方便 diff ----
+# ---- 注意：.mdl / .lua / .mtl / .con 也是文本，保留行尾与差异可见性 ----
