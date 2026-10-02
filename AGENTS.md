@@ -233,8 +233,9 @@ source/blender/dkz4.blend ──FBX──▶ Model Editor ──▶ res/models/m
 13. **贴图规格**：`res/textures/**` 的宽高必须是 **2 的幂**；`*_normal.dds` 必须有配套 albedo；文件名后缀必须落在 `_albedo` / `_albedo_opacity` / `_metal_gloss_ao` / `_normal` / `_cblend_dirt_rust` 之内（FBX 导入**按后缀决定材质类型**）。
 14. **动画名白名单**：`.mdl` 中出现的动画事件名必须属于 {`open_doors_left`, `close_doors_left`, `open_doors_right`, `close_doors_right`}。出现 `open_all_doors` / `close_all_doors`（TF2 对铁路车辆**未启用**）或其他自创名即失败。
 15. **关门用倒放**：`close_*` 事件必须与对应 `open_*` 事件引用**同一段动画**且 `forward = false`——不得要求美术另做关门动画。见 [MODEL.md §8](MODEL.md)。
-16. **无原版文件名冲突**。
-17. 生成物文件头包含 `GENERATED` 标记。
+16. **文件名大小写一致**：`.mdl` / `.lua` 中引用的每个资源路径，必须与磁盘上的实际文件名**逐字符一致**（含大小写）。Windows 上不区分大小写掩盖了这类错误，但 **Linux 用户会因此崩溃**。
+17. **无原版文件名冲突**。
+18. 生成物文件头包含 `GENERATED` 标记。
 
 > 校验范围与 README §9 的 Model Editor **VALIDATE** 互补：`validate.py` 查静态数据，Model Editor 查网格节点树与 `configs` 的对应关系。
 
@@ -284,7 +285,80 @@ source/blender/dkz4.blend ──FBX──▶ Model Editor ──▶ res/models/m
 
 ---
 
-## 9. 参考来源
+## 9. Git 约定
+
+### 9.1 分支
+
+| 分支 | 用途 |
+| --- | --- |
+| `main` | 可发布状态。**任何时刻都应当能通过 `tools/validate.py`** |
+| `feat/<简短描述>` | 单次改动（如 `feat/gen-mdl`、`feat/model-head`） |
+| `fix/<简短描述>` | 修 bug |
+
+> 单人开发可以直接提交 `main`；一旦有人并行（如建模与配置同时进行），**必须走分支**，避免互相覆盖。
+
+### 9.2 提交信息
+
+```
+<类型>: <一句话说明>
+
+<可选：为什么这么改，而不是改了什么>
+```
+
+| 类型 | 用于 |
+| --- | --- |
+| `docs` | 文档（README / AGENTS / MODEL / FUTUREPLAN） |
+| `data` | `data/dkz4.yaml` 等数据真源 |
+| `gen` | 生成器脚本改动 |
+| `asset` | 三维资产、贴图、音效 |
+| `fix` | 修 bug |
+| `chore` | 构建、依赖、仓库配置 |
+
+> ⚠️ **生成物与数据源必须同一次提交**。若改了 `data/dkz4.yaml` 却没提交重新生成的 `.mdl`，仓库会处于不一致状态。
+
+### 9.3 什么必须提交 / 什么不要提交
+
+| ✅ 提交 | ❌ 不提交 |
+| --- | --- |
+| `docs/`、`data/`、`tools/`、`reference/` | `build/`、`dist/`（`.gitignore` 已挡） |
+| `source/` 建模源文件（`.blend`）与贴图源文件 | Blender 备份（`*.blend1/2`） |
+| `mod/**` 全部内容，**包括 `.msh` / `.msh.blob` / `.dds`** | 游戏运行日志（`stdout.txt` / `crash_dump/`） |
+| `workshop_fileid.txt`（**丢了就无法更新工坊条目**） | 临时测试文件 |
+
+> 🔴 **`.msh.blob` 与 `.dds` 是二进制但必须入库**——它们是模组的实际内容，不是构建中间物。
+> 已在 `.gitattributes` 中标记为 `binary`，避免 diff / merge 损坏。
+
+### 9.4 二进制资产与 Git LFS
+
+当前**不强制使用 LFS**。若仓库体积增长到难以接受（经验阈值：超过数百 MB），再迁移到 Git LFS：
+
+```
+git lfs track "*.blend" "*.dds" "*.msh.blob" "*.fbx" "*.psd"
+```
+
+> ⚠️ 迁移 LFS 需要所有协作者安装 LFS 客户端，否则会拉到指针文件而非真实内容。**在只有 1–2 个协作者时，直接入库更简单。**
+
+### 9.5 跨平台注意（Linux 用户会崩溃的原因）
+
+| 事项 | 要求 |
+| --- | --- |
+| **行尾** | 统一 **LF**。`.gitattributes` 已设 `* text=auto eol=lf` |
+| 🔴 **文件名大小写** | **必须与代码中的引用完全一致** |
+
+> 🔴 **大小写问题尤其危险**：Windows 文件系统不区分大小写，所以本地怎么都对；但 **Linux 区分**，`Dkz4_Car.msh` 与 `dkz4_car.msh` 是两个不同文件，引用不匹配会导致**部分玩家游戏崩溃**。
+> 因此：**一律全小写**，且 `.mdl` 里引用的路径必须与磁盘上的文件名逐字符一致。此项已列入 §6 校验清单。
+
+### 9.6 提交前
+
+```bash
+python tools/validate.py     # 必须全绿
+git status                   # 确认没有误加入大文件或日志
+git diff --cached            # 确认生成物与数据源同步
+```
+
+---
+
+## 10. 参考来源
 
 - [Mod Components（模组目录结构 / mod.lua / strings.lua / filesystem.lua）](https://wiki.transportfever2.com/doku.php?id=modding:modcomponents)
 - [Vehicle Basics（transportVehicle / carrier / compartments）](https://wiki.transportfever2.com/doku.php?id=modding:vehiclebasics)
