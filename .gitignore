@@ -29,6 +29,12 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
+# ---- 实车参考素材（🔴 体积巨大，绝不入库）----
+# photos/ 存放 DKZ4 实拍照片与视频（约 3 GB），仅作本地参考。
+# 抽取出的帧同理。需要长期保留请另存网盘。
+photos/
+reference/frames/
+
 # ---- 游戏运行日志（本地调试产生，不要提交）----
 crash_dump/
 stdout.txt
