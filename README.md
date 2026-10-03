@@ -111,7 +111,7 @@ transportVehicle = {
         ▼                   ▼                   ▼
 ┌───────────────┐   ┌───────────────┐   ┌───────────────┐
 │ 铁路编组       │   │ 铁路编组       │   │ 电车编组       │
-│ 6 辆 / 4 辆    │   │ 6 辆 / 4 辆    │   │ 6/4/2 辆       │
+│ 6 辆编组       │   │ 6 辆编组       │   │ 6 辆编组       │
 └───────┬───────┘   └───────┬───────┘   └───────┬───────┘
         ▼                   ▼                   ▼
 ┌───────────────┐   ┌───────────────┐   ┌───────────────┐
@@ -188,7 +188,13 @@ seatProvider    = { drivingLicense = "RAIL", … }
 
 ### 2.6 编组长度
 
-真车是 6 辆固定编组（3M3T）。但电车网络通常线路短、车站小、弯道急（电车最小曲线半径远小于正线）。因此电车变体额外提供 **4 辆**与 **2 辆**短编组，避免 6×19 m = 114 m 的编组在电车站台和急弯上出问题。这是**刻意的游戏性妥协**，会在菜单里标注。
+**一律 6 辆固定编组，与真车一致（3M3T）。**
+
+曾经考虑过给电车变体提供 4 辆 / 2 辆短编组（担心 6×19 m = 114 m 在电车站台和急弯上太长），
+但为了精简已取消。**四个变体的编组长度完全一致，只有承运方式和动力类型不同。**
+
+> ⚠️ **已知风险**：电车变体在急弯或短站台上可能出现观感问题。若实机发现明显穿模或站台对不上，
+> 再回头评估是否需要短编组——目前先按 6 辆做。
 
 ---
 
@@ -196,7 +202,7 @@ seatProvider    = { drivingLicense = "RAIL", … }
 
 - ✅ **四变体**：`rail_electric` / `rail_diesel` / `tram_electric` / `tram_diesel`，**共享同一套网格**（建模只做一遍）
 - ✅ **内燃变体免接触网**：不想全线电气化也能跑
-- ✅ **多媒体编组**：铁路 6 辆 / 4 辆；电车 6 辆 / 4 辆 / 2 辆，四种动力组合各有独立编组
+- ✅ **6 辆固定编组**：四个变体长度一致，与真车 3M3T 编成 1:1 对应
 - ✅ **外观还原**：鼓型车体、银灰涂装、每节 4 对双扇内藏门、车顶空调机组、**车下集电靴**、LCD 动态电子地图
 - ✅ **正确的位置相关灯光**：按 `frontForwardParts` / `backForwardParts` 等配置切换头/尾灯光
 - ✅ **门动画**：左右侧开门/关门事件（`open_doors_left` / `open_doors_right` …）
@@ -241,7 +247,7 @@ seatProvider    = { drivingLicense = "RAIL", … }
 
 ### 5.1 铁路变体
 1. 建**铁路车辆段**。
-2. 购买 **DKZ4（铁路）**，选择电力版或内燃版，再选 6 辆或 4 辆编组。
+2. 购买 **DKZ4（铁路）**，选择电力版或内燃版。编组固定 6 辆。
    - **内燃版** → 随便铺轨，**不需要电气化**。
    - **电力版** → 需要铺**电气化铁轨**（接触网）。
 3. 右键车辆可查看编组构成：`Mc + T + M + T + T + Mc`（即 `先头动车 + 拖车 + 中间动车 + 拖车 + 拖车 + 先头动车`），与真车 1:1 一致。
@@ -249,7 +255,7 @@ seatProvider    = { drivingLicense = "RAIL", … }
 
 ### 5.2 电车变体
 1. 建**有轨电车车辆段**，在城市街道上铺**电车轨道**（街道面板的"电车轨道"叠加层）。
-2. 购买 **DKZ4（有轨电车）**，同样选电力版或内燃版；短线路建议选 2 辆或 4 辆编组。
+2. 购买 **DKZ4（有轨电车）**，同样选电力版或内燃版。编组固定 6 辆。
 3. 动力类型的选择同上：**内燃**不需要接触网，**电力**需要街道区段已电气化。
 
 ### 5.3 想体验"一趟车跑完全程"？
@@ -263,7 +269,7 @@ seatProvider    = { drivingLicense = "RAIL", … }
 | --- | --- |
 | 铁路车辆段里找不到车 | 确认车库类型是**铁路车辆段**，且当前年份 ≥ 1999（DKZ4 的 `availability.yearFrom`） |
 | 车买了但不动 | 用的是**电力**配置但轨道未电气化。要么给轨道加接触网，要么改买**内燃**配置 |
-| 电车版在急弯穿模 | 用了 6 辆编组。换 2 辆或 4 辆 |
+| 电车版在急弯穿模 | 编组固定 6 辆（114 m），电车小半径弯道上可能别扭。目前无短编组可选，属**已知风险**，待实机验证 |
 | 与某个模组冲突 | 报告时请附 `stdout.txt`，并列出已启用模组 |
 | 存档提示移除模组警告 | `severityRemove = "CRITICAL"` 是预期行为，移除前请把在运营的 DKZ4 全部退役 |
 
@@ -279,7 +285,7 @@ seatProvider    = { drivingLicense = "RAIL", … }
 | --- | --- | --- | --- |
 | L1 | **资产层** | `.msh` + `.msh.blob` 网格、`.mtl` 材质、贴图、音效 | **1 份（4 个变体共享）** |
 | L2 | **载具定义层** | `.mdl`：`transportVehicle` + `railVehicle` + `seatProvider` | **16 份** = 4 车种 × 4 变体，+ 2 份菜单占位 |
-| L3 | **编组层** | `res/config/multiple_unit/*.lua`：把单车拼成 6/4/2 辆编组 | 每个变体每长度 1 份，共 10 份 |
+| L3 | **编组层** | `res/config/multiple_unit/*.lua`：把单车按 `head→trail_a→mid→trail_b→trail_a→head` 拼成 6 辆编组 | **每个变体 1 份，共 4 份** |
 | L4 | **本地化 / 元数据层** | `mod.lua`、`strings.lua`、`filesystem.lua` | 各 1 份 |
 | L5 | **可选基础设施层** | `res/config/sound_set/*.lua`；第三轨轨道在 [FUTUREPLAN.md](FUTUREPLAN.md) | 按需 |
 
@@ -298,17 +304,11 @@ mod/dsh_dkz4_1/                          # ← 模组根目录，名必须为 <i
 │   └── DKZ4-玩家手册.md
 └── res/                                 # 内容全部在这里，等价于覆盖到游戏 res/
     ├── config/
-    │   ├── multiple_unit/               # 编组定义
-    │   │   ├── dkz4_rail_electric_6car.lua    # 铁路·电力 6 辆（原型编组 3M3T）
-    │   │   ├── dkz4_rail_electric_4car.lua
+    │   ├── multiple_unit/               # 编组定义（4 份，每变体 1 份，均 6 辆）
+    │   │   ├── dkz4_rail_electric_6car.lua    # 铁路·电力（原型编组 3M3T）
     │   │   ├── dkz4_rail_diesel_6car.lua      # 铁路·内燃
-    │   │   ├── dkz4_rail_diesel_4car.lua
     │   │   ├── dkz4_tram_electric_6car.lua    # 电车·电力
-    │   │   ├── dkz4_tram_electric_4car.lua
-    │   │   ├── dkz4_tram_electric_2car.lua
-    │   │   ├── dkz4_tram_diesel_6car.lua      # 电车·内燃
-    │   │   ├── dkz4_tram_diesel_4car.lua
-    │   │   └── dkz4_tram_diesel_2car.lua
+    │   │   └── dkz4_tram_diesel_6car.lua      # 电车·内燃
     │   └── sound_set/
     │       └── dkz4_gto_vvvf.lua        # VVVF 音效集（电力变体用）
     ├── models/
@@ -366,7 +366,7 @@ mod/dsh_dkz4_1/                          # ← 模组根目录，名必须为 <i
    └───────────────────────────┬───────────────────────────────┘
                                │ tools/gen_mu.py
                                ▼
-              res/config/multiple_unit/*.lua（10 份编组）
+              res/config/multiple_unit/*.lua（4 份编组，均 6 辆）
               （vehicles = { {name=..., forward=...}, ... }）
                                │ tools/build.py
                                ▼
@@ -532,8 +532,8 @@ end
 
 | 分组占位模型 | `carrier` | 收纳的变体 |
 | --- | --- | --- |
-| `dkz4_menu_group_rail.mdl` | `"RAIL"` | `rail_electric` + `rail_diesel`，各 6 辆 / 4 辆 |
-| `dkz4_menu_group_tram.mdl` | `"TRAM"` | `tram_electric` + `tram_diesel`，各 6 辆 / 4 辆 / 2 辆 |
+| `dkz4_menu_group_rail.mdl` | `"RAIL"` | `rail_electric` + `rail_diesel`，各 6 辆 |
+| `dkz4_menu_group_tram.mdl` | `"TRAM"` | `tram_electric` + `tram_diesel`，各 6 辆 |
 
 分组占位模型的关键点：
 
@@ -732,7 +732,7 @@ info = {
 ### M1 · 最小可玩原型（Vertical Slice）
 - [ ] 用原版车厢网格占位，打通"4 变体 + 编组 + 各自车库可见 + 能跑"
 - [ ] 接入**内燃变体**（`engines.type = "DIESEL"`），验证无接触网也能跑
-- [ ] `data/dkz4.yaml` + `gen_mdl.py`（生成 16 份）+ `gen_mu.py`（生成 10 份）+ `validate.py`
+- [ ] `data/dkz4.yaml` + `gen_mdl.py`（生成 16 份）+ `gen_mu.py`（生成 4 份）+ `validate.py`
 - [ ] 验证同 carrier 内电力/内燃变体的菜单分组行为（[§6.6](#66-购买菜单分组)）
 - [ ] **验收：4 个变体都能各自买到并跑起来；内燃变体在未电气化线路上能跑；开图存档不报错**
 

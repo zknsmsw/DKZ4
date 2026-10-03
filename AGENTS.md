@@ -142,7 +142,7 @@ DKZ4/                                   # 仓库根（Git 管理）
 │   └── dkz4.yaml                        # ★ 机器可读的数据源，生成 16 份 .mdl 用
 ├── tools/
 │   ├── gen_mdl.py                       # data/dkz4.yaml → 16 份 res/models/model/**.mdl
-│   ├── gen_mu.py                        # → 10 份 res/config/multiple_unit/**.lua
+│   ├── gen_mu.py                        # → 4 份 res/config/multiple_unit/**.lua（均 6 辆）
 │   ├── build.py                         # 组装 mod 包 + 校验
 │   └── validate.py                      # 静态校验（见 §6）
 ├── source/                              # 建模源文件（🔴 .blend 不入库，见 §9.3）
@@ -160,7 +160,7 @@ DKZ4/                                   # 仓库根（Git 管理）
         ├── documents/                   # 游戏忽略，放玩家手册
         └── res/
             ├── config/
-            │   ├── multiple_unit/       # 编组定义（4 变体 × 长度，共 10 份）
+            │   ├── multiple_unit/       # 编组定义（4 变体，各 1 份，共 4 份，均 6 辆）
             │   └── sound_set/           # VVVF 音效集（电力变体用）
             ├── models/
             │   ├── model/vehicle/dkz4/  # ★ 16 份 .mdl 定义（4 车种 × 4 变体）
@@ -248,7 +248,7 @@ test "$(git hash-object MODEL.md)" = "276a568eb7837bd66d9cd0fb012ce3a0a57dcd06" 
   - 共 4 × 2 × 2 = **16 份**，全部由 `tools/gen_mdl.py` 生成
 - **网格文件只有 2 个**：`dkz4_head_lod<N>.msh` 与 `dkz4_car_lod<N>.msh`。
   `mid` / `trail_a` / `trail_b` 三者在 `.mdl` 里用 **`/` 前缀**引用同一个 `dkz4_car`，**绝不复制网格文件**。
-- 编组文件：`dkz4_<承运>_<动力>_<长度>car.lua`，如 `dkz4_tram_diesel_2car.lua`
+- 编组文件：`dkz4_<承运>_<动力>_6car.lua`（**4 份，每变体 1 份，编组长度一律 6 辆**）
 - 真实编成 `Mc–T–M–T–T–Mc`（单车重量 33.5 / 26.9 / 32.1 / 24.3 / 26.9 / 33.5 = 177.2 t）
 - 网格：`<部件>_lod<0|1|2>.msh`，LOD0 最精细。
 - 网格节点（mesh id）命名固定，供 `configs` 引用；**mesh id 一旦发布不得变更**（会破坏存档与 `configs` 引用）。
