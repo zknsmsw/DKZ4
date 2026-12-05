@@ -328,9 +328,11 @@ mod/dsh_dkz4_1/                          # ← 模组根目录，名必须为 <i
     │   │   ├── … （其余 8 份同理）
     │   │   ├── dkz4_menu_group_rail.mdl          # 铁路菜单分组占位（multipleUnitOnly = true）
     │   │   └── dkz4_menu_group_tram.mdl          # 电车菜单分组占位
-    │   ├── mesh/vehicle/dkz4/           # ★ 只有 2 个网格，16 份定义共享
-    │   │   ├── dkz4_head_lod{0,1,2}.msh(.blob)   # 车头（带司机室）
-    │   │   └── dkz4_car_lod{0,1,2}.msh(.blob)    # 车厢（mid / trail_a / trail_b 共用）
+    │   ├── mesh/vehicle/dkz4/           # ★ 只有 2 个网格**来源**，16 份定义共享
+    │   │   ├── dkz4_head_*.msh(.blob)   # 车头（带司机室）
+    │   │   └── dkz4_car_*.msh(.blob)    # 车厢（mid / trail_a / trail_b 共用）
+    │   │   # ⚠️ 口径：TF2 的 .msh 是**每个对象一个文件**（原版一辆车有 92 个），
+    │   │   #    「2 个网格」指的是 2 个**来源**，不是磁盘上只有 2 个文件 —— ADR-0012
     │   ├── material/vehicle/dkz4/
     │   └── animation/vehicle/dkz4/
     ├── textures/
@@ -390,6 +392,15 @@ res/models/mesh/vehicle/dkz4/*.msh + *.msh.blob
 >
 > 📐 **三维模型的外包需求见 [MODEL.md](MODEL.md)**——那份文档是给建模师看的，包含坐标约定、尺寸基准、命名规范、动画名、贴图规格与交付自检清单，**不需要建模师了解 TF2 模组系统**。
 
+**当前实现状态（2026-10-03，[ADR-0018](docs/09-决策记录.md#adr-0018)）**：
+外包已废弃，改为 **AI 用 Blender 无界面脚本参数化生成**。已产出车头 / 车厢 × LOD0/1/2
+（`source/fbx/dkz4-vehicle-*`）+ 18 张贴图 + 10 个材质 + 开门动画，交付包在
+`build/delivery/DKZ4-模型交付/02-阶段2-完整模型/`。**但 `.msh` / `.msh.blob` 仍需人工用
+Model Editor 导入 FBX 产出**，`data/dkz4.yaml` 的 `mesh_source.mode` 目前仍是 `placeholder`，
+游戏内行为一次都没有验证过（见 [验证清单 §7](docs/03-验证清单.md)）。
+动画位移轴采用 **X（车长）** 而非 MODEL.md §8.2 的「局部 Y」，原因与影响见
+[docs/model-补充说明-02.md](docs/model-补充说明-02.md)。
+
 ### 6.4 多份定义的核心：`.mdl` 骨架
 
 以下是 **`dkz4_head_rail_electric.mdl`（铁路 · 电力 · 先头动车）** 的**示意骨架**（字段值取自数据基准；完整字段集请对照原版车辆 `.mdl`）：
@@ -408,11 +419,17 @@ return {
     -- ① 承运方式：铁路（4 个变体之一）
     transportVehicle = {
       carrier = "RAIL",
-      loadSpeed = 8,                 -- 每侧 4 对门 × 2 侧
-      groupFileName = "vehicle/dkz4/dkz4_menu_group_rail.mdl",
+      loadSpeed = 4,
+      -- 🔴 部件定义**不设** groupFileName（原版 376 份车辆 .mdl 全部是空串），
+      --    分组设在编组 .lua 上，见 §6.6 与 docs/09-决策记录.md ADR-0004
+      groupFileName = "",
+      multipleUnitOnly = true,       -- 部件自身不出售，只作为编组部件
       reversible = true,             -- 可换向，终点站不调头
-      compartmentsList = {           -- 语法以原版车辆 .mdl 为准
-        { type = "PASSENGERS", capacity = 230 },
+      -- ⚠️ 真实结构比这深两层，以原版车辆 .mdl 为准：
+      --     compartmentsList[1].loadConfigs[1].cargoEntries[1].capacity
+      --     生成物直接看 mod/dsh_dkz4_1/res/models/model/vehicle/dkz4/*.mdl
+      compartmentsList = {
+        { loadConfigs = { { cargoEntries = { { capacity = 230, seats = { }, type = "PASSENGERS" } }, toHide = { } } } },
       },
     },
 
@@ -464,7 +481,7 @@ end
 | `rail_diesel` | `engines.type` → `"DIESEL"`；描述改"内燃"；**其余相同** |
 | `tram_electric` | `carrier` → `"TRAM"`；`drivingLicense` → `"TRAM"`；`groupFileName` → `…_tram.mdl`；`topSpeed` → `19.44`；加 `blinkInterval = 500` 与电车转向灯字段；**其余相同** |
 | `tram_diesel` | 上面两组改动同时应用 |
-| `mid` / `trail_a` / `trail_b` | `weight` 换成对应车种（32.1 / 26.9 / 24.3 t）；拖车 `engines.power` → `0`；容量换 245 |
+| `mid` / `trail_a` / `trail_b` | `weight` 换成对应车种（32.1 / 26.9 / 24.3 t）；拖车 `engines` → **空表**（与原版一致，ADR-0008）；容量换 245 |
 
 ```lua
 -- 举例：电车 · 电力 · 先头车（dkz4_head_tram_electric.mdl）的差异部分
@@ -475,7 +492,9 @@ transportVehicle = {
 },
 railVehicle = {
   topSpeed = 19.44,                  -- m/s（= 70 km/h，城市限速）
-  blinkInterval = 500,               -- 电车专用：转向灯闪烁周期
+  -- ⚠️ 更正：blinkInterval 并非电车专有——原版巴士与铁路车辆同样带这个字段，
+  --    它只是从模板继承的通用字段，不是"电车转向灯"的开关
+  blinkInterval = 500,               -- 转向灯闪烁周期（毫秒）
   configs = {
     {
       axles = { "/vehicle/dkz4/dkz4_axle_lod0.msh" },   -- ★ 与铁路版同一个文件
@@ -509,14 +528,17 @@ return {
     { name = "vehicle/dkz4/dkz4_trail_a_rail_electric.mdl", forward = true  },  -- 5  T   拖车 26.9 t
     { name = "vehicle/dkz4/dkz4_head_rail_electric.mdl",    forward = false },  -- 6  Mc  先头动车（反向）
   },
-  name = _("DKZ4 电动车组（6 辆）"),
-  desc = _("北京地铁 DKZ4 型 · 3M3T · DC750V · 2160 kW · 定员 1410"),
+  name = _("DKZ4_MU_NAME_RAIL_ELECTRIC"),
+  desc = _("DKZ4_MU_DESC_RAIL_ELECTRIC"),
+  -- ★ 同 carrier 的电力/内燃共用这同一个分组头 → 菜单里合并成一个条目
   groupFileName = "vehicle/dkz4/dkz4_menu_group_rail.mdl",
 }
 end
 ```
 
-> 其余 9 份编组只是把文件名的 `<承运>_<动力>` 段换掉，并按长度增删车厢。**全部由脚本生成。**
+> 其余 3 份编组只是把文件名的 `<承运>_<动力>` 段换掉（长度一律 6 辆）。
+> **全部由 `tools/gen_mu.py` 生成**，真实产物见
+> `mod/dsh_dkz4_1/res/config/multiple_unit/`。
 
 **这个顺序不是简化，是 1:1 还原。** 真车编成为 **Mc–T–M–T–T–Mc**（DK28 + DK30 + DK29 + DK31 + DK31 + DK28），UIC 轴式 `Bo′Bo′+2′2′+Bo′Bo′+2′2′+2′2′+Bo′Bo′`，**3 动 3 拖**：第 1、3、6 辆为动车（也正是真车装集电靴的三辆），第 2、4、5 辆为拖车。动力集中在三辆动车上：3 × 720 kW = **2160 kW**。
 
@@ -552,8 +574,18 @@ transportVehicle = {
 },
 ```
 
-> ⚠️ **待验证**：铁路与电车分属不同车库（铁路车辆段 / 电车车辆段），**跨 carrier** 的菜单分组能否合并展示尚未验证。
-> 但**同一 carrier 内的电力/内燃变体共用分组是安全的**（同 carrier、同车库）。若跨 carrier 分组不可行，退化为 4 个独立条目——对玩家影响很小。此项已登记在 [AGENTS.md §6](AGENTS.md) 的验证清单中。
+> 🔴 **2026-10-03 实机结果：分组开启时游戏崩溃。**
+> **载入存档时**即触发 `VehicleStore.cpp:1744 Assertion \`IsValidMultipleUnit(m_modelRep, mu)' failed.`
+> （车辆商店的列表在加载收尾的 UI 构建阶段就被校验，不需要玩家打开购买界面）。
+> 排查发现：官方 wiki 虽然写了「编组 `.lua` 也可设 `groupFileName`」，但本机 **384 份**已安装内容里
+> **带非空 `groupFileName` 的 `.mdl` 有 0 份、`multiple_unit/*.lua` 出现该键的也是 0 份**，
+> 反编译 exe 也只找到 `transportVehicle` 上的这一个 `groupFileName` 字段 —— 这条路没有任何先例。
+> 因此**分组默认关闭**（`data/dkz4.yaml` 的 `menu_grouping.enabled = false`），
+> 4 个变体各自成为独立菜单条目，**不影响"都能买到"**。
+> 完整分析见 [docs/03-验证清单.md §6](docs/03-验证清单.md#6-2026-10-03-崩溃分诊未解决) 与
+> [ADR-0013](docs/09-决策记录.md#adr-0013)。等其余验收项实机通过后，再单独开实验恢复分组。
+>
+> ⚠️ 另外仍未验证：铁路与电车分属不同车库，**跨 carrier** 的菜单分组能否合并展示。
 
 ---
 
@@ -613,13 +645,13 @@ transportVehicle = {
 | `railVehicle.weight`（`trail_b` 拖车 ×1） | `24.3` t | 真车第 4 辆车。⚠️ DK30/DK31 与这两个重量的字母对应关系未核实，故内部一律用 `trail_a` / `trail_b` 指代 |
 | **编组总重校验** | **177.2** t | 2×33.5 + 32.1 + 2×26.9 + 24.3 = **177.2** ✓ 精确吻合 |
 | `engines.power`（动车） | `720` kW | 1 台逆变器驱动 4 台 × 180 kW |
-| `engines.power`（拖车） | `0` | 无动力 |
+| `engines.power`（拖车） | **无 `engines` 字段（空表）** | 与原版无动力车辆一致（`compartment_car_v2` / `tgv_middle2_v2` 都是 `engines = { }`），见 [ADR-0008](docs/09-决策记录.md#adr-0008) |
 | **编组总功率** | **2 160 kW** | 3 动车 × 720 kW |
 | `engines.tractiveEffort`（每动车） | ≈ `49` kN | F = m·a = 177 200 kg × 0.83 m/s² ≈ 147 kN，÷ 3 动车。社区亦有[牵引力计算表](https://www.transportfever.net/filebase/index.php?entry/3711-tabelle-zum-errechnen-der-max-anfahrzugkraft/)可交叉校验 |
-| `transportVehicle.loadSpeed` | `4` ~ `8` | 每侧 4 对门 → 单侧停靠 4 条门通道，双侧 8 条。⚠️ 官方定义是"**同时可上下客的门通道数**"的经验值，原版同类车辆通常取 1–4；**必须用原版同门数车辆对照校准**，不要盲信此处数值 |
+| `transportVehicle.loadSpeed` | `4` | 原版带门车辆的取值分布是 1–5（众数 1、常见 2–4），DKZ4 每侧 4 对门属门密度最高的一类，先取 4。⚠️ **仍待实机校准**，见 [docs/02-数据基准.md §5](docs/02-数据基准.md#5-loadspeed-的取值依据) |
 | `compartmentsList` 定员（先头车） | `230` | 直接取真车定员 |
 | `compartmentsList` 定员（中间车） | `245` | 直接取真车定员 |
-| **编组总定员** | **1 410** | 真车编组定员（注意：2×230 + 4×245 = 1 440，与公布的 1 410 有 30 人出入，以 1 410 为目标做归一化） |
+| **编组总定员** | **1 440** | 2×230 + 4×245 = 1 440（逐车口径）。⚠️ 公布的编组定员 **1 410** 与逐车相加差 30 人，原因未证实；逐车座席 2×36+4×46 = 256 与公布的总座席精确吻合，故取逐车口径。见 [docs/02-数据基准.md §4](docs/02-数据基准.md#4-已知差异编组定员-1410-vs-1440) 与 [ADR-0003](docs/09-决策记录.md#adr-0003) |
 | `maintenance.lifespan` | `30 * 730` | 1999–2024 ≈ 25 年，取 30 年留余量 |
 | `availability` | `yearFrom = 1999` | 投运年份 |
 
@@ -684,16 +716,34 @@ DKZ4 只需要"两架车、两个车库"，不碰基础设施，**引入这个�
 ### 构建
 
 ```bash
-python tools/gen_mdl.py     # data/dkz4.yaml → res/models/model/vehicle/dkz4/*.mdl
-python tools/gen_mu.py      # data/dkz4.yaml → res/config/multiple_unit/*.lua
+python tools/gen_mdl.py     # data/dkz4.yaml → 16 份 .mdl
+python tools/gen_mu.py      # data/dkz4.yaml → 4 份编组 .lua
+python tools/gen_art.py     # 占位 image_00.tga + 预览 PNG
 python tools/validate.py    # 静态校验（PR 门禁，全绿才能提交）
-python tools/build.py       # 组装 mod/dsh_dkz4_1/ 并拷到 staging_area
+python tools/build.py       # 生成 + 校验 + 组装 + 投放（一条命令串起来）
+python tools/check_fbx.py   # 按 MODEL.md 核对建模交付的 FBX（M2 起常用）
+python tools/triage_log.py  # 分诊 stdout.txt（排查崩溃用）
+
+# ---- 三维资产（Blender 5.x 无界面，ADR-0018）----
+F:\Blender\blender.exe --background --factory-startup --python tools\blender_gen_car.py
+F:\Blender\blender.exe --background --factory-startup --python tools\blender_gen_head.py
+python tools/gen_textures.py      # 18 张 DDS + 10 个 .mtl
+python tools/verify_delivery.py   # 6 份 FBX 的动画/结构静态验收
+python tools/make_delivery.py     # 组装网盘式交付包 build/delivery/
 ```
 
-`staging_area` 位置：`<Steam>\userdata\<SteamID>\1066780\local\staging_area\`
+**投放位置**：
+
+| 命令 | 投到哪 | 用途 |
+| --- | --- | --- |
+| `python tools/build.py` | `<Steam>\userdata\<SteamID>\1066780\local\mods\` | **默认**，开图测试直接读这一份 |
+| `python tools/build.py --deploy staging` | `…\local\staging_area\` | 仅发布/上传创意工坊前用 |
+
+> 🔴 **两处互斥**：投一处会自动删掉另一处的副本。
+> 同一个模组 id 被挂载两遍会出问题（2026-10-03 崩溃排查中实测到过），见 [ADR-0013](docs/09-决策记录.md#adr-0013)。
 
 ### 发布
-1. `tools/build.py` 产出模组到 `staging_area`
+1. `tools/build.py --deploy staging` 产出模组到 `staging_area`
 2. 游戏 → **模组浏览器** → **PUBLISH** 标签
 3. 上传到 Steam 创意工坊或 mod.io
 4. 首次上传后会生成 `workshop_fileid.txt`，**不要删**，否则无法更新
@@ -730,11 +780,16 @@ info = {
 - [x] 编写 [AGENTS.md](AGENTS.md) / [README.md](README.md) / [MODEL.md](MODEL.md) / [FUTUREPLAN.md](FUTUREPLAN.md)
 
 ### M1 · 最小可玩原型（Vertical Slice）
-- [ ] 用原版车厢网格占位，打通"4 变体 + 编组 + 各自车库可见 + 能跑"
-- [ ] 接入**内燃变体**（`engines.type = "DIESEL"`），验证无接触网也能跑
-- [ ] `data/dkz4.yaml` + `gen_mdl.py`（生成 16 份）+ `gen_mu.py`（生成 4 份）+ `validate.py`
-- [ ] 验证同 carrier 内电力/内燃变体的菜单分组行为（[§6.6](#66-购买菜单分组)）
-- [ ] **验收：4 个变体都能各自买到并跑起来；内燃变体在未电气化线路上能跑；开图存档不报错**
+- [x] 用原版车厢网格占位（`m_300_v2` / `tgv_middle2_v2`，见 [ADR-0002](docs/09-决策记录.md#adr-0002)）
+- [x] `data/dkz4.yaml`（唯一真源）+ `gen_mdl.py`（18 份 `.mdl`）+ `gen_mu.py`（4 份编组）+ `validate.py`（18 条门禁 + E1–E9）+ `build.py`
+- [x] 模组骨架：`mod.lua` / `strings.lua`（中英德）/ `image_00.tga` / 预览图
+- [x] 静态校验全绿：`build/validate.log` → **ok=24 fail=0**
+- [x] 组装并投放到用户 mod 目录 `local/mods/`（可直接开图测试；staging_area 只在发布时用）
+- [ ] **游戏内验证（全部未验证）**：4 个变体都能各自买到并跑起来；内燃变体在未电气化线路上能跑；同 carrier 菜单分组合并；开图存档不报错
+  - 👉 逐项清单与操作方法见 [docs/03-验证清单.md §2](docs/03-验证清单.md#2-游戏内验证全部未验证)，**跑完请把结果填回该文件**
+
+> ⚠️ **状态诚实说明**：M1 的代码与静态校验已完成，**但一行都还没在真实游戏里跑过**。
+> AGENTS.md §7 明确禁止"声称已验证却未真正运行游戏"，所以上面最后一项保持未勾选。
 
 ### M2 · 三维资产（依赖 [MODEL.md](MODEL.md) 交付）
 - [ ] **阶段 1**：车厢白模验证坐标/尺寸/命名

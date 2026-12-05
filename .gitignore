@@ -40,3 +40,15 @@ crash_dump/
 stdout.txt
 stderr.txt
 *.dmp
+
+# ---- 崩溃日志暂存目录 ----
+#   elog/ 是用户从游戏目录拷回来做排查的素材（stdout.txt / *.dmp / *_stdout.txt）。
+#   按 AGENTS.md §9.3「不提交游戏运行日志」，整个目录不入库；
+#   排查结论写进 docs/03-验证清单.md，素材留在本地即可。
+elog/
+
+# ---- 诊断探针模组 ----
+#   mod/dsh_dkz4probe_1/ 由 tools/gen_probe.py 按需生成，只用于二分崩溃原因，
+#   不是交付物（名字、mod.lua 里都写明了"请勿启用/发布"）。
+#   要它的时候跑一次 python tools/gen_probe.py --deploy 即可。
+mod/dsh_dkz4probe_1/

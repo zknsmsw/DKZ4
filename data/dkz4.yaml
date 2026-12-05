@@ -1,0 +1,262 @@
+# =============================================================================
+# data/dkz4.yaml — DKZ4 模组 · 机器可读单一真源（SSOT）
+# =============================================================================
+#
+# 本文件是**所有数值的唯一来源**。16 份 `.mdl` 与 4 份编组 `.lua` 全部由
+# `tools/gen_mdl.py` / `tools/gen_mu.py` 从本文件生成（AGENTS.md §3、§9.2）。
+#
+# 🔴 要改数值 → 改这里 → 重新生成。**不要手改 mod/ 下的生成物。**
+#
+# 人读版真源见 `docs/02-数据基准.md`；两者数值必须一致，
+# `tools/validate.py` 第 10 条会做一致性断言（容差 ±2%）。
+#
+# 单位（AGENTS.md §2.6，最容易错的地方）：
+#   topSpeed  m/s        80 km/h = 22.22
+#   weight    t（公吨）
+#   power     kW
+#   tractiveEffort  kN
+#   lifespan  1 年 = 730
+#   模型坐标  米，1:1
+# =============================================================================
+
+schema: 1
+
+# -----------------------------------------------------------------------------
+# 模组身份
+# -----------------------------------------------------------------------------
+mod:
+  id: dsh_dkz4_1                 # 目录名必须等于 <id>_<major_version>
+  name_key: DKZ4_MOD_NAME
+  description_key: DKZ4_MOD_DESC
+  authors:
+    - name: dsh
+      role: CREATOR
+  minor_version: 0
+  severity_add: WARNING
+  severity_remove: CRITICAL
+  # 创意工坊预览图：官方两处文档文件名不一致，两个名字各放一份（README §9）
+  # 官方两处文档对预览图文件名不一致，三个名字各放一份（README §9）
+  preview_filenames:
+    - preview.jpg
+    - workshop_preview.jpg
+    - dsh_dkz4_preview.jpg
+  # 翻译键前缀；`_("KEY")` 引用的键必须全部在 mod/<id>/strings.lua 中定义，
+  # validate.py 会逐个断言。
+  string_keys:
+    mod_name: DKZ4_MOD_NAME
+    mod_desc: DKZ4_MOD_DESC
+    group_name: DKZ4_GROUP_NAME_{carrier}
+    group_desc: DKZ4_GROUP_DESC_{carrier}
+    car_name: DKZ4_CAR_NAME_{car_type}
+    car_desc: DKZ4_CAR_DESC_{carrier}_{power}
+    mu_name: DKZ4_MU_NAME_{carrier}_{power}
+    mu_desc: DKZ4_MU_DESC_{carrier}_{power}
+
+# -----------------------------------------------------------------------------
+# 承运方式（2 种）—— 决定 carrier / drivingLicense / 最高速度 / 菜单分组
+# -----------------------------------------------------------------------------
+carriers:
+  rail:
+    carrier: RAIL
+    driving_license: RAIL
+    # 真车设计最高速度 80 km/h → m/s
+    top_speed: 22.22
+    group_model: vehicle/dkz4/dkz4_menu_group_rail.mdl
+    key_suffix: RAIL
+  tram:
+    carrier: TRAM
+    driving_license: TRAM
+    # 城市街道限速 70 km/h → m/s（真车营运最高速度）
+    top_speed: 19.44
+    group_model: vehicle/dkz4/dkz4_menu_group_tram.mdl
+    key_suffix: TRAM
+
+# -----------------------------------------------------------------------------
+# 动力类型（2 种）—— 只决定 engines.type
+#   ELECTRIC 需要接触网；DIESEL 不需要（本期最容易出意外的一环，优先实机验证）
+# -----------------------------------------------------------------------------
+powers:
+  electric:
+    engine_type: ELECTRIC
+    key_suffix: ELECTRIC
+  diesel:
+    engine_type: DIESEL
+    key_suffix: DIESEL
+
+# -----------------------------------------------------------------------------
+# 车辆尺寸（米，1:1）—— 决定 boundingInfo / collider
+#   来源：docs/02-数据基准.md（中文维基百科 DKZ4 信息框）
+#   🔴 原点约定：X 纵向中心、Y 横向中心线、Z = 轨面（MODEL.md §2.3）
+# -----------------------------------------------------------------------------
+dimensions:
+  length: 19.0
+  width: 2.8
+  height: 3.51
+  # 不写进 .mdl，仅供校验与文档引用
+  wheel_diameter: 0.84
+  bogie_center_distance: 12.6
+  gauge: 1.435
+
+# -----------------------------------------------------------------------------
+# 车种（4 种）
+#   mesh：**逻辑网格**。mid / trail_a / trail_b 三者引用同一个 dkz4_car，
+#         绝不复制网格文件（AGENTS.md §5）。
+#   power 为 0 的车种，生成的 engines 是**空列表**，与原版无动力车辆一致
+#   （原版 compartment_car_v2 / tgv_middle2_v2 均为 engines = { }）。
+# -----------------------------------------------------------------------------
+car_types:
+  head:
+    key: HEAD
+    mesh: dkz4_head
+    weight: 33.5                # Mc / DK28 真车值
+    power: 720                  # 1 台逆变器驱动 4 × 180 kW
+    tractive_effort: 49         # kN（推导：177.2 t × 0.83 m/s² ÷ 3）
+    capacity: 230               # 真车定员（座席 36）
+    is_motor_car: true
+  mid:
+    key: MID
+    mesh: dkz4_car              # ← 与下面两个共用
+    weight: 32.1                # M / DK29 真车值
+    power: 720
+    tractive_effort: 49
+    capacity: 245               # 真车定员（座席 46）
+    is_motor_car: true
+  trail_a:
+    key: TRAIL_A
+    mesh: dkz4_car              # ← 同一个网格
+    weight: 26.9                # T 拖车（真车第 2、5 辆）
+    power: 0
+    tractive_effort: 0
+    capacity: 245
+    is_motor_car: false
+  trail_b:
+    key: TRAIL_B
+    mesh: dkz4_car              # ← 同一个网格
+    weight: 24.3                # T 拖车（真车第 4 辆）
+    power: 0
+    tractive_effort: 0
+    capacity: 245
+    is_motor_car: false
+
+# -----------------------------------------------------------------------------
+# 编组（4 个变体，长度一律 6 辆）
+#   编成 1:1 还原真车：Mc – T – M – T – T – Mc
+#   ⚠️ 所有部件的 availability 年份区间必须有交集，否则编组完全不可见（AGENTS §6-9）
+# -----------------------------------------------------------------------------
+consist:
+  length: 6
+  order: [head, trail_a, mid, trail_b, trail_a, head]   # 第 6 辆 forward = false
+  reverse_last: true
+  # 编组目标值（validate.py 第 10 条按 ±2% 断言）
+  targets:
+    weight: 177.2               # t，真车编组总重，逐车相加精确吻合
+    power: 2160                 # kW，3 动车 × 720
+    # 🔴 编组定员采用**逐车口径**：2×230 + 4×245 = 1440
+    #    公布的"编组定员 1410"与逐车相加差 30 人，原因未证实（座席 256 逐车相加吻合）。
+    #    本模组取逐车口径（有来源、可复算），差异见 docs/02-数据基准.md 与
+    #    docs/09-决策记录.md ADR-0003。若要改为 1410，只改这一行即可。
+    passengers: 1440
+
+# -----------------------------------------------------------------------------
+# 通用元数据
+# -----------------------------------------------------------------------------
+availability:
+  year_from: 1999               # 真车投运年份
+  year_to: 0                    # 0 = 无限期
+
+maintenance:
+  lifespan_years: 30            # 1999–2024 ≈ 25 年，留余量（1 年 = 730）
+  running_costs: -1             # -1 = 自动定价
+  running_cost_scale: 1
+
+cost:
+  price: -1
+  price_scale: 1
+
+emission:
+  idle_emission: -1
+  power_emission: -1
+  speed_emission: -1
+
+# loadSpeed = 同时可上下客的门通道数（经验值）
+# DKZ4 每侧 4 对门。原版同类车辆取值分布为 1–5（众数 1，常见 2–4），
+# 取 4 作为起点；⚠️ 必须实机校准，已在 docs/03-验证清单.md 标注"待验证"。
+load_speed: 4
+
+multiple_unit_only: true        # 16 份部件定义自身不出售，只作为编组部件
+reversible: true                # 可换向运行，终点站不调头
+group_file_name: ""             # 部件定义不设分组（分组在编组 .lua 上，见下）
+
+# -----------------------------------------------------------------------------
+# 购买菜单分组（默认关闭）
+# -----------------------------------------------------------------------------
+# 🔴 2026-10-03：开启分组后，游戏在打开车辆商店时崩溃：
+#     VehicleStore.cpp:1744 Assertion `IsValidMultipleUnit(m_modelRep, mu)' failed.
+#    完整日志见 elog/stdout.txt，分析见 docs/03-验证清单.md §6 与 ADR-0013。
+#
+# 关键事实：官方 wiki 说「编组 .lua 也可以设 groupFileName」，
+# 但把本机 **384 份**已安装内容（原版 + DLC + 战役 + 创意工坊）全部扫过一遍：
+#   * 带非空 groupFileName 的 .mdl：0 份
+#   * multiple_unit/*.lua 里出现 groupFileName 键的：0 份（连空串都没有）
+#   * 反编译 exe 的字符串表：`groupFileName` 全 exe 只出现 1 次，
+#     位于 transportVehicle 的字段表里 —— 没有任何证据表明它是 MultipleUnit 的字段。
+# 也就是说这条路**没有任何先例**，我们是最早踩的。
+#
+# 关闭后：4 个变体各自成为独立菜单条目（仍全部可购买），
+# 这正是 README §6.6 早已写明的退化方案。
+# 待 M1 实机通过后，再单独开一次实验把分组打开，用于定位崩溃根因。
+# -----------------------------------------------------------------------------
+menu_grouping:
+  enabled: false
+  # 打开时会把编组 .lua 指向 carrier 对应的分组占位模型，并生成 dkz4_menu_group_*.mdl
+  model_pattern: "vehicle/dkz4/dkz4_menu_group_{carrier}.mdl" 
+
+# -----------------------------------------------------------------------------
+# 网格来源（占位 / 自有）
+# -----------------------------------------------------------------------------
+# 🔴 为什么 M1 必须用占位网格
+#   `.msh` + `.msh.blob` **只能由游戏自带的 Model Editor 从 FBX 导入产出**
+#   （AGENTS.md §2.2 硬约束：禁止手写或以脚本合成 .msh.blob）。
+#   建模师的 FBX 已到位，但在跑过一次 Model Editor 之前，
+#   `res/models/mesh/vehicle/dkz4/` 下**不存在任何网格文件**，
+#   而 `.mdl` 里引用的网格路径必须是能被游戏解析的。
+#   因此 M1 暂时引用**原版车辆的网格**，把整条管线先跑通。
+#
+# 🔴 切换到真网格只改这一段，生成器代码不动：
+#   mode: own
+#   logical:
+#     dkz4_head: vehicle/dkz4/dkz4_head
+#     dkz4_car:  vehicle/dkz4/dkz4_car
+#   templates:                     # 由 Model Editor 从 FBX 导出后放到 reference/
+#     head: reference/dkz4_head_modeleditor.mdl
+#     car:  reference/dkz4_car_modeleditor.mdl
+#
+# 注：`templates` 里的 .mdl 只被当作**节点树骨架**读取（LOD、configs 的 mesh id、
+#     动画引用、collider 结构），脚本会重建 metadata，不会把原版 metadata 带进产物。
+# -----------------------------------------------------------------------------
+mesh_source:
+  mode: placeholder
+  logical:                      # 逻辑网格 → 16 份定义一共只引用这 2 个
+    dkz4_head: vehicle/dkz4/dkz4_head
+    dkz4_car: vehicle/dkz4/dkz4_car
+  templates:
+    head: vehicle/train/usa/m_300_v2.mdl            # 18.12 × 2.93 × 3.57 m，带司机席
+    car: vehicle/train/tgv_middle2_v2.mdl           # 19.02 × 3.04 × 3.73 m
+  # 占位模板选取依据见 docs/09-决策记录.md ADR-0002
+  # ⚠️ 模板里引用的 .msh 目录不止 2 个（tgv_middle2 复用 tgv_front_v2 的车轮网格，
+  #    这是原版自己的复用方式）。所以"只有 2 个网格"这条断言的实际含义是
+  #    **只有 2 个网格来源**（head / car 两个模板），validate.py 第 11 条按此实现。
+
+# -----------------------------------------------------------------------------
+# 音效（M3 才做；M1 先借原版音效集，保证不静音、不报错）
+# -----------------------------------------------------------------------------
+sound_set:
+  electric: train_electric_modern
+  diesel: train_diesel
+  unpowered: waggon_modern
+
+# -----------------------------------------------------------------------------
+# 翻译键（文本本身在 mod/<id>/strings.lua）
+# -----------------------------------------------------------------------------
+strings:
+  languages: [zh_CN, en, de]
