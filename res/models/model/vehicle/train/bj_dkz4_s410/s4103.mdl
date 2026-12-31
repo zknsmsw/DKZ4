@@ -1,5 +1,7 @@
+local configure = require "bj_dkz4_s410"
+
 function data()
-return {
+local model = {
   boundingInfo = { bbMin = { -9.76, -1.46, -0.027 }, bbMax = { 9.76, 1.46, 3.58 } },
   collider = {
     type = "BOX",
@@ -423,7 +425,7 @@ return {
         }
       },
       engines = { { type = "ELECTRIC", power = 800, tractiveEffort = 75 } },
-      soundSet = { name = "train_electric_modern" },
+      soundSet = { name = "bj_dkz4_s410_motor" },
       topSpeed = 22.2222222,
       weight = 36
     },
@@ -695,4 +697,5 @@ return {
   },
   version = 1
 }
+return configure(model, false)
 end

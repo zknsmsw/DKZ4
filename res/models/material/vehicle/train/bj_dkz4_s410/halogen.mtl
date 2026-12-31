@@ -1,0 +1,19 @@
+function data()
+return {
+  order = 0,
+  params = {
+    emissive_scale = { emissiveScale = { 32, 27, 22 } },
+    map_emissive = {
+      fileName = "models/vehicle/train/bj_dkz4_s410/halogen.tga",
+      type = "TWOD",
+      wrapS = "CLAMP_TO_EDGE",
+      wrapT = "CLAMP_TO_EDGE",
+      scaleDownAllowed = false
+    },
+    fade_out_range = { fadeOutStartDist = 2400, fadeOutEndDist = 2600 },
+    two_sided = { twoSided = false, flipNormal = false },
+    polygon_offset = { factor = 0, units = 0, forceDepthWrite = false }
+  },
+  type = "EMISSIVE"
+}
+end
