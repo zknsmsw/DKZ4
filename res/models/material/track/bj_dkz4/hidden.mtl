@@ -1,0 +1,16 @@
+function data()
+  return {
+    type = "PHYS_TRANSPARENT",
+    order = 0,
+    params = {
+      albedo_scale = {albedoScale = {1, 1, 1}},
+      alpha_scale = {alphaScale = 0},
+      alpha_test = {alphaThreshold = 0.5, cutout = true},
+      map_albedo_opacity = {fileName = "tracks/bj_dkz4/hidden.tga", type = "TWOD"},
+      map_metal_gloss_ao = {fileName = "default_metal_gloss_ao.dds", type = "TWOD"},
+      two_sided = {twoSided = false, flipNormal = false},
+      polygon_offset = {factor = 0, units = 0, forceDepthWrite = false},
+      fade_out_range = {fadeOutStartDist = 1, fadeOutEndDist = 2}
+    }
+  }
+end

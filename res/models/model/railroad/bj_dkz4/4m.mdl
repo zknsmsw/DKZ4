@@ -1,0 +1,5 @@
+local segment = require "bj_dkz4_track"
+
+function data()
+  return segment(4)
+end

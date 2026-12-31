@@ -33,7 +33,7 @@ class Mesh:
         for k in range(base+2, len(self.vertices)):
             self.indices.extend((base, k-1, k))
 
-    def save(self, name):
+    def save(self, name, directory=MESH):
         blob = bytearray()
         attrs, indices = [], []
         for key, values in zip(("position", "uv0", "normal", "tangent"), zip(*self.vertices)):
@@ -48,8 +48,8 @@ class Mesh:
         text = ("function data()\nreturn {\n  subMeshes = { { indices = {\n" +
                 ",\n".join(indices) + "\n  } } },\n  vertexAttr = {\n" +
                 ",\n".join(attrs) + "\n  }\n}\nend\n")
-        (MESH / (name+".msh")).write_bytes(text.encode())
-        (MESH / (name+".msh.blob")).write_bytes(blob)
+        (directory / (name+".msh")).write_bytes(text.encode())
+        (directory / (name+".msh.blob")).write_bytes(blob)
 
 
 def light_map(name, pixel, w=128, h=128):

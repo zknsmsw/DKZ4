@@ -4,11 +4,14 @@
 
 本仓库根目录的 `mod.lua` 和 `res/` 对应 2014 年六节电气化铁路编组。安装和方向幕设置见[安装说明](安装说明.txt)。下文的双形态、四变体等内容属于早期规划。
 
+- 1969 年起可选建“北京地铁第三轨 · 80 km/h”。铺轨时开启电气化，车站里选带黄色闪电图标的电气化模块。第三轨外观随轨道类型显示，供电由游戏的电气化开关控制。
 - 车头卤素灯和红色 LED 尾灯随折返切换。每侧原有双圆灯的上灯随门动作闪烁，全开常亮，关严熄灭。客室保留原有门楣布局。
 - 开关门使用实拍录音，提示开始 1.75 秒后门扇移动。采样来源见 [Credits](Credits.md)。
 - 原版使用 [TF2 的 NEXT_STOP](https://wiki.transportfever2.com/modding/resourcetypes/mdl.html) 显示下一站。启用 [CommonAPI2 的 LINE_DESTINATION](https://www.transportfever.net/lexicon/entry/344-commonapi2-endhaltestellen-anzeige-line-destination/) 并标记终点后，车头显示终点，客室轮播终点和下一站。
 
-仓库已包含生成的灯具资源。维护时可用 Python 3 运行 `python tools/build_s410_lights.py` 重新生成灯面、屏面和门灯动画。安装 Python 包 `lupa` 后，运行 `python tools/check_s410.py "游戏安装目录"` 验证模型、动画和声音配置。该检查模拟扩展的功能开关，实际显示和混音仍需在游戏中确认。
+仓库已包含生成的资源。维护时可用 Python 3 运行 `python tools/build_s410_lights.py` 重建灯具及屏面，运行 `python tools/build_third_rail.py` 重建第三轨网格和材质贴图。菜单图标使用 `blender -b --factory-startup -P tools/render_third_rail.py` 渲染。
+
+安装 Python 包 `lupa` 后，运行 `python tools/check_s410.py "游戏安装目录"` 验证模型、动画、声音和轨道资源。检查会对照本机原版轨道的网格、材质顺序和变换，并模拟终点站扩展开关。新增轨道在道岔、桥隧和站内的效果仍需实机验证。
 
 ---
 

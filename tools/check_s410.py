@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 import struct
 import wave
+from zipfile import ZipFile
 
 from lupa.lua54 import LuaRuntime
 
@@ -16,12 +17,16 @@ def nodes(node):
             yield from nodes(child)
 
 
-def load(path):
-    lua.execute(path.read_bytes())
+def read_lua(source):
+    lua.execute(source)
     return lua.globals().data()
 
 
-def check_resources(node):
+def load(path):
+    return read_lua(path.read_bytes())
+
+
+def check_resources(node, stock_textures=()):
     if node.mesh:
         mesh = RES / "models/mesh" / node.mesh
         blob = Path(str(mesh) + ".blob")
@@ -31,7 +36,7 @@ def check_resources(node):
         for material in node.materials.values():
             for name, tex in load(RES / "models/material" / material).params.items():
                 if name.startswith("map_"):
-                    assert (RES / "textures" / tex.fileName).is_file(), tex.fileName
+                    assert (RES / "textures" / tex.fileName).is_file() or tex.fileName in stock_textures, tex.fileName
         if not mesh.stem.startswith("s410"):
             buf = blob.read_bytes()
             for key, idx in desc.subMeshes[1].indices.items():
@@ -61,6 +66,78 @@ def check_resources(node):
             start = a.transfs[1][13]
             assert a.transfs[2][13] == start and times[1] == 1750
             assert abs(start - a.transfs[len(times)][13]) == .66
+
+
+def positions(name):
+    mesh = RES / "models/mesh" / name
+    attr = load(mesh).vertexAttr.position
+    buf = Path(str(mesh) + ".blob").read_bytes()
+    return list(struct.iter_unpack("<3f", buf[attr.offset:attr.offset+attr.count]))
+
+
+def check_track():
+    name = "bj_dkz4_third_rail"
+    track = load(RES / "config/track" / (name + ".lua"))
+    assert track.railTrackWidth == 1.435 and track.trackDistance == 5
+    assert track.speedLimit == 80/3.6 and track.yearFrom == 1969
+    assert track.catenaryBase > 6 and track.catenaryHeight > 0 and track.catenaryPoleDistance > 0
+    assert len(track.trackStraightModel) == 4
+    for key in ("fillGroundTex", "borderGroundTex"):
+        assert (game / "config/ground_texture" / track[key]).is_file()
+    for suffix in ("", "_module_catenary"):
+        for scale, size in (("", (120, 75)), ("@2x", (240, 150))):
+            icon = (RES / "textures/ui/tracks" / (name+suffix+scale+".tga")).read_bytes()
+            assert struct.unpack_from("<HH", icon, 12) == size
+
+    with ZipFile(game / "models/model.zip") as models, ZipFile(game / "models/material.zip") as mats, \
+            ZipFile(game / "textures/misc.zip") as misc:
+        for key, path in track.items():
+            if key.endswith("Material") and key != "catenaryMaterial":
+                assert "material/" + path in mats.namelist(), path
+            if key.startswith("catenary") and key.endswith("Model"):
+                pole = load(RES / "models/model" / path).lods[1].node.children[1]
+                assert pole.materials[1] == track.catenaryMaterial
+                check_resources(pole, misc.namelist())
+        for key in ("railModel", "bumperModel", "switchSignalModel"):
+            assert "model/" + track[key] in models.namelist()
+        hidden = load(RES / "models/material" / track.catenaryMaterial).params
+        alpha = (RES / "textures" / hidden.map_albedo_opacity.fileName).read_bytes()[21::4]
+        assert hidden.alpha_test.cutout and len(alpha) == 64 and max(alpha) == 0
+
+        # Compare the stock geometry and material slots against this game version.
+        sections = list(track.trackStraightModel.values()) + [track.sleeperModel]
+        for length, path in zip((2, 4, 8, 16, track.shapeSleeperStep), sections):
+            stem = "single_sleeper" if length < 1 else f"{length}m"
+            stock = read_lua(models.read(f"model/railroad/tracks/{stem}_high_speed.mdl"))
+            segment = load(RES / "models/model" / path)
+            assert len(segment.lods) == len(stock.lods) == 3
+            for i, detail in segment.lods.items():
+                ref = stock.lods[i]
+                assert (detail.visibleFrom, detail.visibleTo) == (ref.visibleFrom, ref.visibleTo)
+                base, conductor = detail.node.children.values()
+                orig = ref.node.children[1]
+                assert base.mesh == orig.mesh and list(base.materials.values()) == list(orig.materials.values())
+                assert all(abs(a-b) < 1e-6 for a, b in zip(base.transf.values(), orig.transf.values()))
+                check_resources(conductor)
+                x, y, z = zip(*positions(conductor.mesh))
+                assert abs(min(x)+length/2) < 1e-5 and abs(max(x)-length/2) < 1e-5
+                assert min(y) > 1 and max(y) < track.shapeWidth/2 and max(z) <= segment.boundingInfo.bbMax[3]
+                if i < 3:
+                    contact = track.railBase + track.railHeight + .1465
+                    assert any(abs(h-contact) < 1e-6 for h in z)
+
+    # Only the unpowered variant of this particular station module may be hidden.
+    lua.execute("""
+        hidden = {}
+        api = {res = {moduleRep = {
+            getAll = function() return {"other", "trainstation_bj_dkz4_third_rail.lua",
+                                        "trainstation_bj_dkz4_third_rail.luacatenary"} end,
+            setVisible = function(i, visible) assert(not visible) table.insert(hidden, i) end
+        }}}
+    """)
+    load(RES.parent / "mod.lua").postRunFn()
+    assert list(lua.globals().hidden.values()) == [1]
+    print("OK: third rail, 15 track LODs, contact height, hidden wires and poles, station filter, icons.")
 
 
 def check_sound(car):
@@ -142,6 +219,6 @@ if __name__ == "__main__":
     lua = LuaRuntime()
     lua.globals().package.path = ";".join((p / "scripts/?.lua").as_posix() for p in (RES, game))
     lua.execute("function math.mapClamp(x,a,b,c,d) return c+(d-c)*math.max(0,math.min(1,(x-a)/(b-a))) end")
-    load(RES.parent / "mod.lua")
     check_train(False)
     check_train(True)
+    check_track()

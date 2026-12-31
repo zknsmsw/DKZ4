@@ -1,0 +1,19 @@
+function data()
+  local identity = {1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1}
+  return {
+    boundingInfo = {bbMin = {-0.01,-0.01,-0.01}, bbMax = {0.01,0.01,0.01}},
+    collider = {type = "BOX", params = {halfExtents = {0.01,0.01,0.01}}, transf = identity},
+    lods = {{
+      node = {
+        name = "RootNode", transf = identity,
+        children = {{
+          name = "hidden_pole", transf = identity,
+          mesh = "railroad/bj_dkz4/hidden_pole.msh",
+          materials = {"track/bj_dkz4/hidden.mtl"}
+        }}
+      },
+      static = false, visibleFrom = 0, visibleTo = 2
+    }},
+    metadata = {}, version = 1
+  }
+end
