@@ -1,7 +1,7 @@
 function data()
 return {
   info = {
-    minorVersion = 3,
+    minorVersion = 4,
     severityAdd = "NONE",
     severityRemove = "CRITICAL",
     name = "北京地铁 1 号线 DKZ4G · S410",

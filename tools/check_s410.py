@@ -189,6 +189,13 @@ def check_train(destination):
         model = load(RES / "models/model" / vehicle.name)
         car = model.metadata.railVehicle
         check_sound(car)
+        # Sitting animation adds the hip height. The saloon floor is at 1.080 m
+        # and the cushion surface at 1.503 m in the near body mesh.
+        seats = model.metadata.seatProvider.seats
+        assert len(seats) == 36
+        for j, seat in seats.items():
+            assert seat.animation == "sitting" and not seat.crew
+            assert abs(seat.transf[15] - 1.090) < 1e-5, (vehicle.name, j, seat.transf[15])
         labels = model.metadata.labelList.labels
         assert len(labels) == (6 if destination else 2) + cab
         assert len(model.lods) == len(car.configs) == 3
@@ -218,7 +225,7 @@ def check_train(destination):
                                           "frontBackwardParts", "backBackwardParts")]
                 assert len(set(ids)) == 4
                 assert [Path(tree[t].mesh).stem for t in ids] == ["halogen", "tail_led"]*2
-    print("OK: 6 cars, 18 LODs, door events, meshes, displays, stock running audio.",
+    print("OK: 6 cars, 216 seat heights, 18 LODs, door events, meshes, displays, stock running audio.",
           "Simulated LINE_DESTINATION" if destination else "Vanilla")
 
 
