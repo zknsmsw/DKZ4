@@ -1,0 +1,22 @@
+# 北京地铁 S410 · TF2
+
+源车为本地 DKZ4G_Project / PreCBTC_S410 的 S4101 至 S4106。保留 S410 车号和原有方向幕，改为 TF2 网格、分级细节、材质和运动节点。以下保留原工程关于驾驶室参考与元件的署名信息。此包使用 TF2 内置音效。
+
+# DKZ4G S410 · 素材与录音来源
+
+## 驾驶台与电气柜
+
+以 N509FZ 拍摄的 [01 0116 驾驶室照片](https://commons.wikimedia.org/wiki/File:Driving_cab_of_01_0116_%2820210526145054%29.jpg) 量取透视和位置。原图许可为 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。原工程的原图对照页 用本机原文件显示局部视野，标点另作图层。该车与模型的车号不同。电气柜、DMI 和雨刷按用户提供的近照补充。照片仅作几何和布局参考，游戏里的仪表图层、文字、按钮和灯位按模型重新制作。
+
+元件来自 [FreeCAD Parts Library](https://github.com/FreeCAD/FreeCAD-library/tree/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts)，按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 署名。[库内许可原文](https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/LICENSE-Assets)和[本地副本](LICENSE-Assets.txt)均可查阅。
+
+导入时将 STEP 曲面三角化，去掉隐藏件，分离固定壳体、按钮帽和拨柄，更换材质并按照片调整外露尺度与动作轴。通用断路器和按钮用于近似可见结构，实车型号仍待确认。
+
+| 图源 | 作者 | 原文件 SHA-256 |
+|---|---|---|
+| [Schneider_EZ9F16110_MCB.step](https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Breakers/Schneider_EZ9F16110_MCB/Schneider_EZ9F16110_MCB.step) | Charles Fox | 58325292174a9bdb2d1d7397c930e6c5230701db28e7b55f7f85e33cdf79c604 |
+| [Blue Push-button - 22 mm.step](https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Push%20buttons/Blue%20Push-button%20-%2022%20mm.step) | Henrique Enzweiler | 21d285b8e15458f15cd7f2c0917c9f06424ef8cb734a40519fa08ef62059a586 |
+| [Emergency stop mushroom head push-button - 22 mm.step](https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Push%20buttons/Emergency%20stop%20mushroom%20head%20push-button%20-%2022%20mm.step) | Henrique Enzweiler | b612e2c08da28fd4d9d6555ebb0b3d37819638f8f5fc76af9c6d5b3ecd9e6e8d |
+| [Green Push-button - 22 mm.step](https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Push%20buttons/Green%20Push-button%20-%2022%20mm.step) | Henrique Enzweiler | f25cf8e88b15c862c13408ebc8686aff19fb350690c76f713a104c3e891927de |
+| [Red Push-button - 22 mm.step](https://github.com/FreeCAD/FreeCAD-library/blob/abe9eaf5243196137c68b25dda740b30dae6a423/Electrical%20Parts/Push%20buttons/Red%20Push-button%20-%2022%20mm.step) | Henrique Enzweiler | d97fe5ab8c3dbc015d1187301b9fc8ad9e31aeb668900a042bf90b98fe4f9a1b |
+

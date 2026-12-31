@@ -1,0 +1,28 @@
+function data()
+return {
+  order = 0,
+  params = {
+    albedo_scale = { albedoScale = { 1, 1, 1 } },
+    map_metal_gloss_ao = {
+      fileName = "models/vehicle/train/bj_dkz4_s410/plain.tga",
+      type = "TWOD",
+      wrapS = "REPEAT",
+      wrapT = "REPEAT",
+      scaleDownAllowed = false
+    },
+    fade_out_range = { fadeOutStartDist = 2500, fadeOutEndDist = 3000 },
+    two_sided = { twoSided = true, flipNormal = true },
+    polygon_offset = { factor = 0, units = 0, forceDepthWrite = false },
+    alpha_scale = { alphaScale = 1 },
+    alpha_test = { alphaThreshold = 0.38, cutout = true },
+    map_albedo_opacity = {
+      fileName = "models/vehicle/train/bj_dkz4_s410/sign.tga",
+      type = "TWOD",
+      wrapS = "REPEAT",
+      wrapT = "REPEAT",
+      scaleDownAllowed = false
+    }
+  },
+  type = "PHYS_TRANSPARENT"
+}
+end

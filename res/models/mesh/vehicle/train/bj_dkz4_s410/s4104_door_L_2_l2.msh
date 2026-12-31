@@ -1,0 +1,28 @@
+function data()
+return {
+  subMeshes = {
+    {
+      indices = {
+        position = { count = 1920, offset = 22716 },
+        uv0 = { count = 1920, offset = 24636 },
+        normal = { count = 1920, offset = 26556 },
+        tangent = { count = 1920, offset = 28476 }
+      }
+    },
+    {
+      indices = {
+        position = { count = 12492, offset = 30396 },
+        uv0 = { count = 12492, offset = 42888 },
+        normal = { count = 12492, offset = 55380 },
+        tangent = { count = 12492, offset = 67872 }
+      }
+    }
+  },
+  vertexAttr = {
+    position = { numComp = 3, count = 12636, offset = 0 },
+    uv0 = { numComp = 2, count = 64, offset = 12636 },
+    normal = { numComp = 3, count = 4704, offset = 12700 },
+    tangent = { numComp = 4, count = 5312, offset = 17404 }
+  }
+}
+end

@@ -1,0 +1,698 @@
+function data()
+return {
+  boundingInfo = { bbMin = { -9.76, -1.46, -0.027 }, bbMax = { 9.76, 1.46, 3.58 } },
+  collider = {
+    type = "BOX",
+    params = { halfExtents = { 9.76, 1.4, 1.77 } },
+    transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 1.77, 1 }
+  },
+  lods = {
+    {
+      node = {
+        name = "RootNode",
+        transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+        children = {
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_body_l0.msh",
+            materials = {
+              "vehicle/train/bj_dkz4_s410/glass.mtl",
+              "vehicle/train/bj_dkz4_s410/line.mtl",
+              "vehicle/train/bj_dkz4_s410/number.mtl",
+              "vehicle/train/bj_dkz4_s410/paint.mtl",
+              "vehicle/train/bj_dkz4_s410/roof.mtl",
+              "vehicle/train/bj_dkz4_s410/saloon.mtl",
+              "vehicle/train/bj_dkz4_s410/seat.mtl",
+              "vehicle/train/bj_dkz4_s410/sign.mtl"
+            },
+            name = "s4104_body_l0",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+          },
+          {
+            name = "truck_1",
+            children = {
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_1_l0.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_1_l0",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_1_l0.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_1_axle_1_l0",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, -1.1, 0, 0.42, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_2_l0.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_1_axle_2_l0",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 1.1, 0, 0.42, 1 }
+              }
+            },
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, -6.3, 0, 0, 1 }
+          },
+          {
+            name = "truck_2",
+            children = {
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_2_l0.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_2_l0",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_1_l0.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_2_axle_1_l0",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, -1.1, 0, 0.42, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_2_l0.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_2_axle_2_l0",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 1.1, 0, 0.42, 1 }
+              }
+            },
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 6.3, 0, 0, 1 }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_L_1_l0.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_L_1_l0",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              close_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } }
+            }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_L_2_l0.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_L_2_l0",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              close_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } }
+            }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_R_1_l0.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_R_1_l0",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              close_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } }
+            }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_R_2_l0.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_R_2_l0",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              close_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } }
+            }
+          }
+        }
+      },
+      static = false,
+      visibleFrom = 0,
+      visibleTo = 65
+    },
+    {
+      node = {
+        name = "RootNode",
+        transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+        children = {
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_body_l1.msh",
+            materials = {
+              "vehicle/train/bj_dkz4_s410/glass.mtl",
+              "vehicle/train/bj_dkz4_s410/line.mtl",
+              "vehicle/train/bj_dkz4_s410/number.mtl",
+              "vehicle/train/bj_dkz4_s410/paint.mtl",
+              "vehicle/train/bj_dkz4_s410/roof.mtl",
+              "vehicle/train/bj_dkz4_s410/sign.mtl"
+            },
+            name = "s4104_body_l1",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+          },
+          {
+            name = "truck_1",
+            children = {
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_1_l1.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_1_l1",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_1_l1.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_1_axle_1_l1",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, -1.1, 0, 0.42, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_2_l1.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_1_axle_2_l1",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 1.1, 0, 0.42, 1 }
+              }
+            },
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, -6.3, 0, 0, 1 }
+          },
+          {
+            name = "truck_2",
+            children = {
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_2_l1.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_2_l1",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_1_l1.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_2_axle_1_l1",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, -1.1, 0, 0.42, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_2_l1.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_2_axle_2_l1",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 1.1, 0, 0.42, 1 }
+              }
+            },
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 6.3, 0, 0, 1 }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_L_1_l1.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_L_1_l1",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              close_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } }
+            }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_L_2_l1.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_L_2_l1",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              close_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } }
+            }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_R_1_l1.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_R_1_l1",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              close_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } }
+            }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_R_2_l1.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_R_2_l1",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              close_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } }
+            }
+          }
+        }
+      },
+      static = false,
+      visibleFrom = 65,
+      visibleTo = 200
+    },
+    {
+      node = {
+        name = "RootNode",
+        transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+        children = {
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_body_l2.msh",
+            materials = {
+              "vehicle/train/bj_dkz4_s410/glass.mtl",
+              "vehicle/train/bj_dkz4_s410/number.mtl",
+              "vehicle/train/bj_dkz4_s410/paint.mtl",
+              "vehicle/train/bj_dkz4_s410/roof.mtl"
+            },
+            name = "s4104_body_l2",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+          },
+          {
+            name = "truck_1",
+            children = {
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_1_l2.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_1_l2",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_1_l2.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_1_axle_1_l2",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, -1.1, 0, 0.42, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_2_l2.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_1_axle_2_l2",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 1.1, 0, 0.42, 1 }
+              }
+            },
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, -6.3, 0, 0, 1 }
+          },
+          {
+            name = "truck_2",
+            children = {
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_2_l2.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_2_l2",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_1_l2.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_2_axle_1_l2",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, -1.1, 0, 0.42, 1 }
+              },
+              {
+                mesh = "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_2_l2.msh",
+                materials = { "vehicle/train/bj_dkz4_s410/paint.mtl" },
+                name = "s4104_bogie_2_axle_2_l2",
+                transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 1.1, 0, 0.42, 1 }
+              }
+            },
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 6.3, 0, 0, 1 }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_L_1_l2.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_L_1_l2",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              close_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } }
+            }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_L_2_l2.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_L_2_l2",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              close_doors_left = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } }
+            }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_R_1_l2.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_R_1_l2",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_aft.ani" } },
+              close_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_aft.ani" } }
+            }
+          },
+          {
+            mesh = "vehicle/train/bj_dkz4_s410/s4104_door_R_2_l2.msh",
+            materials = { "vehicle/train/bj_dkz4_s410/glass.mtl", "vehicle/train/bj_dkz4_s410/paint.mtl" },
+            name = "s4104_door_R_2_l2",
+            transf = { 1.0, 0.0, 0, 0, -0.0, 1.0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            animations = {
+              open_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              open_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/open_fore.ani" } },
+              close_doors_right = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } },
+              close_all_doors = { type = "FILE_REF", params = { id = "vehicle/train/bj_dkz4_s410/close_fore.ani" } }
+            }
+          }
+        }
+      },
+      static = false,
+      visibleFrom = 200,
+      visibleTo = 2400
+    }
+  },
+  metadata = {
+    availability = { yearFrom = 2014, yearTo = 0 },
+    cost = { price = -1 },
+    emission = { idleEmission = -1, speedEmission = -1, powerEmission = -1 },
+    maintenance = { lifespan = 14610, runningCosts = -1 },
+    description = { name = "DKZ4G · S4104", description = "DKZ4 系列空调改造车，约 2014 年的 S410 六节编组。双端驾驶室，最高速度 80 km/h。请在电气化铁路上使用。" },
+    railVehicle = {
+      configs = {
+        {
+          axles = {
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_1_l0.msh",
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_2_l0.msh",
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_1_l0.msh",
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_2_l0.msh"
+          },
+          fakeBogies = {  },
+          frontForwardParts = {  },
+          frontBackwardParts = {  },
+          backForwardParts = {  },
+          backBackwardParts = {  },
+          innerForwardParts = {  },
+          innerBackwardParts = {  }
+        },
+        {
+          axles = {
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_1_l1.msh",
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_2_l1.msh",
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_1_l1.msh",
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_2_l1.msh"
+          },
+          fakeBogies = {  },
+          frontForwardParts = {  },
+          frontBackwardParts = {  },
+          backForwardParts = {  },
+          backBackwardParts = {  },
+          innerForwardParts = {  },
+          innerBackwardParts = {  }
+        },
+        {
+          axles = {
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_1_l2.msh",
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_1_axle_2_l2.msh",
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_1_l2.msh",
+            "vehicle/train/bj_dkz4_s410/s4104_bogie_2_axle_2_l2.msh"
+          },
+          fakeBogies = {  },
+          frontForwardParts = {  },
+          frontBackwardParts = {  },
+          backForwardParts = {  },
+          backBackwardParts = {  },
+          innerForwardParts = {  },
+          innerBackwardParts = {  }
+        }
+      },
+      engines = {  },
+      soundSet = { name = "waggon_modern" },
+      topSpeed = 22.2222222,
+      weight = 31
+    },
+    seatProvider = {
+      crewModels = {  },
+      drivingLicense = "RAIL",
+      seats = {
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, -5.725, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, -5.275, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, -4.825, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, -4.375, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, -3.925, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, -3.475, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, -5.725, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, -5.275, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, -4.825, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, -4.375, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, -3.925, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, -3.475, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, -1.125, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, -0.675, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, -0.225, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, 0.225, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, 0.675, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, 1.125, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, -1.125, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, -0.675, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, -0.225, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, 0.225, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, 0.675, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, 1.125, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, 3.475, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, 3.925, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, 4.375, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, 4.825, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, 5.275, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, 1.0, 0, 0, -1.0, 0.0, 0, 0, 0, 0, 1, 0, 5.725, -0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, 3.475, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, 3.925, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, 4.375, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, 4.825, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, 5.275, 0.985, 1.447, 1 }
+        },
+        {
+          animation = "sitting",
+          crew = false,
+          forward = true,
+          group = 0,
+          transf = { 0.0, -1.0, 0, 0, 1.0, 0.0, 0, 0, 0, 0, 1, 0, 5.725, 0.985, 1.447, 1 }
+        }
+      }
+    },
+    transportVehicle = {
+      carrier = "RAIL",
+      compartmentsList = { { loadConfigs = { { cargoEntries = { { type = "PASSENGERS", capacity = 200, seats = {  } } }, toHide = {  } } } } },
+      loadSpeed = 8,
+      multipleUnitOnly = true,
+      reversible = true
+    }
+  },
+  version = 1
+}
+end

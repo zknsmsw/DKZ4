@@ -1,0 +1,76 @@
+function data()
+return {
+  subMeshes = {
+    {
+      indices = {
+        position = { count = 7296, offset = 2137004 },
+        uv0 = { count = 7296, offset = 2144300 },
+        normal = { count = 7296, offset = 2151596 },
+        tangent = { count = 7296, offset = 2158892 }
+      }
+    },
+    {
+      indices = {
+        position = { count = 49152, offset = 2166188 },
+        uv0 = { count = 49152, offset = 2215340 },
+        normal = { count = 49152, offset = 2264492 },
+        tangent = { count = 49152, offset = 2313644 }
+      }
+    },
+    {
+      indices = {
+        position = { count = 240, offset = 2362796 },
+        uv0 = { count = 240, offset = 2363036 },
+        normal = { count = 240, offset = 2363276 },
+        tangent = { count = 240, offset = 2363516 }
+      }
+    },
+    {
+      indices = {
+        position = { count = 1439652, offset = 2363756 },
+        uv0 = { count = 1439652, offset = 3803408 },
+        normal = { count = 1439652, offset = 5243060 },
+        tangent = { count = 1439652, offset = 6682712 }
+      }
+    },
+    {
+      indices = {
+        position = { count = 2856, offset = 8122364 },
+        uv0 = { count = 2856, offset = 8125220 },
+        normal = { count = 2856, offset = 8128076 },
+        tangent = { count = 2856, offset = 8130932 }
+      }
+    },
+    {
+      indices = {
+        position = { count = 2112, offset = 8133788 },
+        uv0 = { count = 2112, offset = 8135900 },
+        normal = { count = 2112, offset = 8138012 },
+        tangent = { count = 2112, offset = 8140124 }
+      }
+    },
+    {
+      indices = {
+        position = { count = 9984, offset = 8142236 },
+        uv0 = { count = 9984, offset = 8152220 },
+        normal = { count = 9984, offset = 8162204 },
+        tangent = { count = 9984, offset = 8172188 }
+      }
+    },
+    {
+      indices = {
+        position = { count = 4608, offset = 8182172 },
+        uv0 = { count = 4608, offset = 8186780 },
+        normal = { count = 4608, offset = 8191388 },
+        tangent = { count = 4608, offset = 8195996 }
+      }
+    }
+  },
+  vertexAttr = {
+    position = { numComp = 3, count = 954624, offset = 0 },
+    uv0 = { numComp = 2, count = 5976, offset = 954624 },
+    normal = { numComp = 3, count = 661188, offset = 960600 },
+    tangent = { numComp = 4, count = 515216, offset = 1621788 }
+  }
+}
+end
