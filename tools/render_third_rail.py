@@ -105,17 +105,33 @@ def badge(points, color, depth):
     objects.append(tag)
 
 
-badge([(.51*cos(i*pi/32), .51*sin(i*pi/32)) for i in range(64)], (242, 161, 18), -2)
-badge([(.15,.41), (-.24,-.03), (-.04,-.03), (-.14,-.41),
-       (.24,.04), (.045,.04)], (18, 24, 28), -1.99)
+disc = [(.51*cos(i*pi/32), .51*sin(i*pi/32)) for i in range(64)]
+ink = (18, 24, 28)
 scene.render.image_settings.file_format = 'TARGA_RAW'
 scene.render.image_settings.color_mode = "RGBA"
-for factor, suffix in [(2, "@2x"), (1, "")]:
-    scene.render.resolution_x, scene.render.resolution_y = 120*factor, 75*factor
-    path = ui / (name + suffix + ".tga")
-    scene.render.filepath = str(path)
-    bpy.ops.render.render(write_still=True)
-    (ui / (name + "_module_catenary" + suffix + ".tga")).write_bytes(path.read_bytes())
+
+
+def render_icons(variant):
+    for factor, suffix in [(2, "@2x"), (1, "")]:
+        scene.render.resolution_x, scene.render.resolution_y = 120*factor, 75*factor
+        path = ui / (name + variant + suffix + ".tga")
+        scene.render.filepath = str(path)
+        bpy.ops.render.render(write_still=True)
+        if not variant:
+            (ui / (name + "_module_catenary" + suffix + ".tga")).write_bytes(path.read_bytes())
+    for obj in objects[2:]:
+        obj.hide_render = True
+
+
+badge(disc, (242, 161, 18), -2)
+badge([(.15,.41), (-.24,-.03), (-.04,-.03), (-.14,-.41),
+       (.24,.04), (.045,.04)], ink, -1.99)
+render_icons("")
+objects[1].hide_render = True
+badge(disc, (255, 103, 40), -2)
+for x in (-.25, .25):
+    badge([(x-.145,-.095), (x+.145,-.095), (x+.145,.095), (x-.145,.095)], ink, -1.99)
+render_icons("_gap")
 
 # A close-up to review mounting and shoe clearance outside the game.
 for obj in objects:

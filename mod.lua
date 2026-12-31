@@ -1,7 +1,7 @@
 function data()
 return {
   info = {
-    minorVersion = 2,
+    minorVersion = 3,
     severityAdd = "NONE",
     severityRemove = "CRITICAL",
     name = "北京地铁 1 号线 DKZ4G · S410",
@@ -10,12 +10,16 @@ return {
     authors = { { name = "S410 Project", role = "CREATOR" } }
   },
   postRunFn = function()
-    -- Keep the electrified station module. Both variants look identical.
+    -- Only the original powered variant belongs in the station menu.
+    local hidden = {
+      ["trainstation_bj_dkz4_third_rail.lua"] = true,
+      ["trainstation_bj_dkz4_third_rail_gap.lua"] = true,
+      ["trainstation_bj_dkz4_third_rail_gap.luacatenary"] = true,
+    }
     local modules = api.res.moduleRep
     for i, name in ipairs(modules.getAll()) do
-      if name == "trainstation_bj_dkz4_third_rail.lua" then
+      if hidden[name] then
         modules.setVisible(i - 1, false)
-        break
       end
     end
   end

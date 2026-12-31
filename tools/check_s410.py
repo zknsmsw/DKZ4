@@ -78,13 +78,20 @@ def positions(name):
 def check_track():
     name = "bj_dkz4_third_rail"
     track = load(RES / "config/track" / (name + ".lua"))
+    gap = load(RES / "config/track" / (name + "_gap.lua"))
+    assert set(track) == set(gap)
+    for key in set(track) - {"name", "desc", "trackStraightModel", "sleeperModel"}:
+        if key == "speedCoeffs":
+            assert dict(track[key]) == dict(gap[key])
+        else:
+            assert track[key] == gap[key], key
     assert track.railTrackWidth == 1.435 and track.trackDistance == 5
     assert track.speedLimit == 80/3.6 and track.yearFrom == 1969
     assert track.catenaryBase > 6 and track.catenaryHeight > 0 and track.catenaryPoleDistance > 0
-    assert len(track.trackStraightModel) == 4
+    assert len(track.trackStraightModel) == len(gap.trackStraightModel) == 4
     for key in ("fillGroundTex", "borderGroundTex"):
         assert (game / "config/ground_texture" / track[key]).is_file()
-    for suffix in ("", "_module_catenary"):
+    for suffix in ("", "_module_catenary", "_gap"):
         for scale, size in (("", (120, 75)), ("@2x", (240, 150))):
             icon = (RES / "textures/ui/tracks" / (name+suffix+scale+".tga")).read_bytes()
             assert struct.unpack_from("<HH", icon, 12) == size
@@ -105,14 +112,18 @@ def check_track():
         assert hidden.alpha_test.cutout and len(alpha) == 64 and max(alpha) == 0
 
         # Compare the stock geometry and material slots against this game version.
-        sections = list(track.trackStraightModel.values()) + [track.sleeperModel]
-        for length, path in zip((2, 4, 8, 16, track.shapeSleeperStep), sections):
+        def sections(t):
+            return [t.trackStraightModel[i] for i in range(1, 5)] + [t.sleeperModel]
+
+        for length, path, plain in zip((2, 4, 8, 16, track.shapeSleeperStep), sections(track), sections(gap)):
             stem = "single_sleeper" if length < 1 else f"{length}m"
-            stock = read_lua(models.read(f"model/railroad/tracks/{stem}_high_speed.mdl"))
+            assert plain == f"railroad/tracks/{stem}_high_speed.mdl"
+            stock = read_lua(models.read("model/" + plain))
             segment = load(RES / "models/model" / path)
             assert len(segment.lods) == len(stock.lods) == 3
             for i, detail in segment.lods.items():
                 ref = stock.lods[i]
+                assert len(ref.node.children) == 1 and not ref.node.children[1].children
                 assert (detail.visibleFrom, detail.visibleTo) == (ref.visibleFrom, ref.visibleTo)
                 base, conductor = detail.node.children.values()
                 orig = ref.node.children[1]
@@ -126,18 +137,20 @@ def check_track():
                     contact = track.railBase + track.railHeight + .1465
                     assert any(abs(h-contact) < 1e-6 for h in z)
 
-    # Only the unpowered variant of this particular station module may be hidden.
+    # The gap is for connecting track, never a station menu choice.
     lua.execute("""
         hidden = {}
         api = {res = {moduleRep = {
             getAll = function() return {"other", "trainstation_bj_dkz4_third_rail.lua",
-                                        "trainstation_bj_dkz4_third_rail.luacatenary"} end,
+                                        "trainstation_bj_dkz4_third_rail.luacatenary",
+                                        "trainstation_bj_dkz4_third_rail_gap.lua", "unrelated",
+                                        "trainstation_bj_dkz4_third_rail_gap.luacatenary"} end,
             setVisible = function(i, visible) assert(not visible) table.insert(hidden, i) end
         }}}
     """)
     load(RES.parent / "mod.lua").postRunFn()
-    assert list(lua.globals().hidden.values()) == [1]
-    print("OK: third rail, 15 track LODs, contact height, hidden wires and poles, station filter, icons.")
+    assert list(lua.globals().hidden.values()) == [1, 3, 5]
+    print("OK: 15 third rail and 15 plain turnout LODs, contact height, matching electrification, station filter, icons.")
 
 
 def check_sound(car):
