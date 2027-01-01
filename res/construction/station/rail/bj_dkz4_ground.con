@@ -1,0 +1,45 @@
+function data()
+  return {
+    type = "RAIL_STATION",
+    description = {
+      name = "北京地铁 · 四惠式地面岛式站",
+      description = "地面双线共用一座 120 米岛式站台，二层跨线站厅。两线中心相距 15 米，站内第三轨已通电。"
+    },
+    availability = {yearFrom = 1999, yearTo = 0},
+    order = 411, params = {},
+    soundConfig = {soundSet = {name = "station_passenger_new"}},
+    updateFn = function(params)
+      local track = {
+        type = "TRACK", params = {type = "bj_dkz4_third_rail.lua", catenary = true},
+        alignTerrain = true, edges = {}, snapNodes = {0,3,4,7}
+      }
+      local groups = {}
+      for i, side in ipairs({-1, 1}) do
+        -- Local +Y faces away from the island. The platform is on the left.
+        for _, x in ipairs({-60, 0, 0, 60}) do
+          table.insert(track.edges, {{side*x, side*7.5, 0}, {side*60, 0, 0}})
+        end
+        groups[i] = {terminals = {{0, i-1}}, vehicleNodeOverride = (i-1)*4+1}
+      end
+      local function rect(dx, low, high)
+        return {{-dx,low,0},{dx,low,0},{dx,high,0},{-dx,high,0}}
+      end
+      local a, b = rect(20.5,-23.5,-11), rect(20.5,11,23.5)
+      return {
+        cost = 260000, maintenanceCost = 26000,
+        models = {{
+          id = "station/rail/bj_dkz4/ground.mdl",
+          transf = {1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1}
+        }},
+        edgeLists = {track}, terminalGroups = groups,
+        terrainAlignmentLists = {{
+          type = "EQUAL", faces = {rect(60,-11,11),a,b}, slopeLow = .75, slopeHigh = 2.5
+        }},
+        groundFaces = {
+          {face = a, modes = {{type = "FILL", key = "town_concrete.lua"}}},
+          {face = b, modes = {{type = "FILL", key = "town_concrete.lua"}}}
+        }
+      }
+    end
+  }
+end

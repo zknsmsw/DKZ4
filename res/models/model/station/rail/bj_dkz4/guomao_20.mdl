@@ -1,0 +1,5 @@
+local station = require "bj_dkz4_guomao"
+
+function data()
+  return station(20)
+end

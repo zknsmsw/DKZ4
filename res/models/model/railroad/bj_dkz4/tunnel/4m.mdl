@@ -1,0 +1,5 @@
+local tunnel = require "bj_dkz4_tunnel"
+
+function data()
+  return tunnel(4)
+end

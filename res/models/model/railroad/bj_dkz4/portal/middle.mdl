@@ -1,0 +1,5 @@
+local portal = require "bj_dkz4_portal"
+
+function data()
+  return portal("middle", -2.5, 2.5)
+end

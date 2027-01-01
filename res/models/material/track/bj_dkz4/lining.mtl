@@ -1,0 +1,13 @@
+function data()
+  return {
+    type = "PHYSICAL", order = 0,
+    params = {
+      albedo_scale = {albedoScale = {1, 1, 1}},
+      map_albedo = {fileName = "tracks/bj_dkz4/lining.tga", type = "TWOD", wrapS = "REPEAT"},
+      map_metal_gloss_ao = {fileName = "tracks/bj_dkz4/lining_finish.tga", type = "TWOD", wrapS = "REPEAT"},
+      two_sided = {twoSided = true, flipNormal = true},
+      polygon_offset = {factor = 0, units = 0, forceDepthWrite = false},
+      fade_out_range = {fadeOutStartDist = 850, fadeOutEndDist = 1000}
+    }
+  }
+end

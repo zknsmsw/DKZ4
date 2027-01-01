@@ -1,0 +1,17 @@
+local build = require "bj_dkz4_underground"
+
+function data()
+  return {
+    type = "RAIL_STATION",
+    description = {
+      name = "北京地铁 · 国贸式地下岛式站",
+      description = "地下双线共用 120 米岛台，跨线站厅、四个入口。线间距 15 米。两端各带 12 米电气化隧道，地下正线接“北京地铁第三轨 · 地铁隧道”。"
+    },
+    availability = {yearFrom = 1999, yearTo = 0},
+    order = 412, params = {{
+      key = "dkz4Depth", name = "轨道埋深", values = {"15 米", "20 米", "25 米"}, defaultIndex = 1
+    }},
+    soundConfig = {soundSet = {name = "station_passenger_new"}},
+    updateFn = function(params) return build(true, params.dkz4Depth) end
+  }
+end

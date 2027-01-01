@@ -1,0 +1,18 @@
+function data()
+  -- Discard every lining fragment, including depth, on both sides of the bore.
+  return {
+    type = "PHYS_TRANSPARENT", order = 45,
+    params = {
+      alpha_scale = {alphaScale = 1},
+      alpha_test = {alphaThreshold = 0.5, cutout = true},
+      map_albedo_opacity = {
+        fileName = "tracks/bj_dkz4/hidden.tga", type = "TWOD",
+        wrapS = "REPEAT", wrapT = "REPEAT"
+      },
+      map_metal_gloss_ao = {fileName = "default_metal_gloss_ao.dds", type = "TWOD"},
+      polygon_offset = {factor = 0, units = 0, forceDepthWrite = false},
+      two_sided = {twoSided = false, flipNormal = false},
+      fade_out_range = {fadeOutStartDist = 10000, fadeOutEndDist = 20000}
+    }
+  }
+end

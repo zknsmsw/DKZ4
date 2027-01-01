@@ -1,0 +1,12 @@
+function data()
+  return {
+    type = "EMISSIVE", order = 0,
+    params = {
+      emissive_scale = {emissiveScale = {2.1, 2.1, 2.1}},
+      map_emissive = {fileName = "models/station/rail/bj_dkz4/surface.tga", type = "TWOD", scaleDownAllowed = false},
+      two_sided = {twoSided = false, flipNormal = false},
+      polygon_offset = {factor = 0, units = 0, forceDepthWrite = false},
+      fade_out_range = {fadeOutStartDist = 2000, fadeOutEndDist = 2400}
+    }
+  }
+end

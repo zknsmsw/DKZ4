@@ -1,0 +1,15 @@
+function data()
+  return {
+    type = "PHYS_TRANSPARENT", order = 2,
+    params = {
+      albedo_scale = {albedoScale = {1, 1, 1}},
+      map_metal_gloss_ao = {fileName = "models/station/rail/bj_dkz4/finish.tga", type = "TWOD", scaleDownAllowed = false},
+      alpha_scale = {alphaScale = 1},
+      alpha_test = {alphaThreshold = 0.1, cutout = false},
+      map_albedo_opacity = {fileName = "models/station/rail/bj_dkz4/glass.tga", type = "TWOD", scaleDownAllowed = false},
+      two_sided = {twoSided = true, flipNormal = true},
+      polygon_offset = {factor = 0, units = 0, forceDepthWrite = false},
+      fade_out_range = {fadeOutStartDist = 2000, fadeOutEndDist = 2400}
+    }
+  }
+end

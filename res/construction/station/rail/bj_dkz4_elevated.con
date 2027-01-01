@@ -1,0 +1,50 @@
+function data()
+  return {
+    type = "RAIL_STATION",
+    description = {
+      name = "北京地铁 · 高架侧式站",
+      description = "八通线风格，双线、两座 120 米侧站台。站内已通电，轨道基面高 8 米。请在站厅两侧入口接城市道路。"
+    },
+    availability = {yearFrom = 2003, yearTo = 0},
+    order = 410,
+    soundConfig = {soundSet = {name = "station_passenger_new"}},
+    params = {},
+    updateFn = function(params)
+      local track = {
+        type = "TRACK", params = {type = "bj_dkz4_third_rail.lua", catenary = true},
+        edgeType = "BRIDGE", edgeTypeName = "bj_dkz4_station.lua",
+        alignTerrain = false, edges = {}, snapNodes = {0,3,4,7}
+      }
+      local groups = {}
+      -- Conductor is on local +Y. Reverse the north track to keep both
+      -- conductors in the median, with a right-hand platform in each direction.
+      for index, side in ipairs({-1, 1}) do
+        for _, x in ipairs({60, 0, 0, -60}) do
+          table.insert(track.edges, {{x*side, 2.5*side, 8}, {-60*side, 0, 0}})
+        end
+        groups[index] = {
+          terminals = {{0, index-1}}, vehicleNodeOverride = 4*(index-1)+1
+        }
+      end
+      local function rect(dx, dy)
+        return {{-dx,-dy,0}, {dx,-dy,0}, {dx,dy,0}, {-dx,dy,0}}
+      end
+      return {
+        cost = 380000, maintenanceCost = 38000,
+        models = {{
+          id = "station/rail/bj_dkz4/elevated.mdl",
+          transf = {1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1}
+        }},
+        edgeLists = {track}, terminalGroups = groups,
+        terrainAlignmentLists = {{
+          type = "EQUAL", faces = {rect(60, 11.6), rect(6, 16.5)},
+          slopeLow = 0.75, slopeHigh = 2.5
+        }},
+        groundFaces = {
+          {face = rect(26.5, 11.6), modes = {{type = "FILL", key = "town_concrete.lua"}}},
+          {face = rect(6, 16.5), modes = {{type = "FILL", key = "town_concrete.lua"}}}
+        }
+      }
+    end
+  }
+end

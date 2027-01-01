@@ -4,7 +4,7 @@ return function()
   local railBase, railHeight = 0.38, 0.15
   return {
     name = "北京地铁第三轨 · 80 km/h",
-    desc = "侧置 DC 750 V 接触轨，请开启电气化。反向铺轨可改变接触轨位置，渡线和交叉处请选“道岔断口”。",
+    desc = "请开启电气化。地下区间需要带灯拱壁时选“北京地铁第三轨 · 地铁隧道”。反向铺轨可改变接触轨位置，渡线和交叉处请选“道岔断口”。",
     yearFrom = 1969, yearTo = 0,
     shapeWidth = 4, shapeStep = 4, shapeSleeperStep = 2 / 3,
     ballastHeight = 0.30, ballastCutOff = 0.10,
@@ -27,7 +27,7 @@ return function()
     catenaryMaterial = "track/bj_dkz4/hidden.mtl",
 
     ballastMaterial = "track/ballast.mtl", sleeperMaterial = "track/sleeper_concrete.mtl",
-    railMaterial = "track/rail.mtl", tunnelWallMaterial = "track/tunnel_rail_ug.mtl",
+    railMaterial = "track/rail.mtl", tunnelWallMaterial = "track/bj_dkz4/concrete.mtl",
     tunnelHullMaterial = "track/tunnel_hull.mtl",
     fillGroundTex = "ballast_fill_stone.lua", borderGroundTex = "ballast.lua",
     bumperModel = "railroad/bumper.mdl", switchSignalModel = "railroad/switch_box.mdl",

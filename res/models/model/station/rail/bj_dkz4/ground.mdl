@@ -1,0 +1,47 @@
+local station = require "bj_dkz4_station"
+
+local function access(edge, inside, outside, top)
+  local hall = 7
+  local function flight(sx, y, run, bottom)
+    local mid = (hall+bottom)/2
+    local p = {0,y,hall}
+    for _, step in ipairs({{2,hall},{2+run,mid},{3.5+run,mid},{3.5+2*run,bottom}}) do
+      local q = {sx*step[1],y,step[2]}
+      edge(inside,p,q,2.2)
+      p = q
+    end
+    return p
+  end
+  for _, s in ipairs({-1,1}) do
+    -- Shared upper hall, separate street stairs, two stairways onto the island.
+    local landing = {15.5*s,0,top}
+    edge(inside,flight(s,0,5.25,top),landing,2.2)
+    edge(inside,{0,0,hall},{0,15.45*s,hall},1)
+    for _, dx in ipairs({-1,1}) do
+      edge(inside,landing,{15.5*s,4.37*dx,top},2)
+      local foot = flight(dx,15.45*s,6.15,.1)
+      local x = 17.3*dx
+      edge(inside,foot,{x,15.45*s,.1},2)
+      edge(inside,{x,15.45*s,.1},{x,19*s,.1},2)
+      edge(outside,{x,19*s,.1},{x,23*s,.1},2)
+      edge(outside,{x,23*s,.1},{x,23.5*s,0},2)
+    end
+  end
+end
+
+local function signs(board, s)
+  board(0,s*19.56,9.04,s,12.6,1.28)
+  board(0,s*8.6,9.94,s,5.7,.58)
+  board(0,s*8.4,9.94,-s,5.7,.58)
+  for _, x in ipairs({-17.3,17.3}) do
+    board(x,s*19.29,4.89,s,5,.77)
+  end
+end
+
+function data()
+  return station({
+    prefix = "ground_", trackZ = 0, waitY = 4.37, signY = 3.04, junction = 15.5,
+    lo = {-60.5,-23.5,-.4}, hi = {60.5,23.5,13.8}, halfWidth = 19.2, halfHeight = 6.9,
+    access = access, signs = signs
+  })
+end

@@ -1,0 +1,17 @@
+local build = require "bj_dkz4_underground"
+
+function data()
+  return {
+    type = "RAIL_STATION",
+    description = {
+      name = "北京地铁 · 八角游乐园式地下侧式站",
+      description = "两座 120 米侧台各自进站，请给两侧入口分别接路。线间距 5 米。两端各带 12 米电气化隧道，地下正线接“北京地铁第三轨 · 地铁隧道”。"
+    },
+    availability = {yearFrom = 1969, yearTo = 0},
+    order = 413, params = {{
+      key = "dkz4Depth", name = "轨道埋深", values = {"10 米", "20 米", "25 米"}, defaultIndex = 1
+    }},
+    soundConfig = {soundSet = {name = "station_passenger_new"}},
+    updateFn = function(params) return build(false, params.dkz4Depth) end
+  }
+end

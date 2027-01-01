@@ -119,6 +119,7 @@ def render_icons(variant):
         bpy.ops.render.render(write_still=True)
         if not variant:
             (ui / (name + "_module_catenary" + suffix + ".tga")).write_bytes(path.read_bytes())
+            (ui / ("bj_dkz4_station_track" + suffix + ".tga")).write_bytes(path.read_bytes())
     for obj in objects[2:]:
         obj.hide_render = True
 
